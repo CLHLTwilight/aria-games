@@ -1,0 +1,1199 @@
+{
+ "_说明": "files 相对 sfx/<游戏>/；vol 直接当增益用；order：one 一个，random 随机挑、别连着用同一个，climb 连着触发就往后走一个、走到头停在最后一个、隔一阵没有就从头来，step 按第几次；poly 最多同时响几个；gap 两次至少隔几秒；peak_at 最响的一下在第几秒",
+ "tower": {
+  "tick": {
+   "files": [
+    "tick1.wav",
+    "tick2.wav"
+   ],
+   "vol": 0.54,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.001,
+    0.001
+   ],
+   "note": "滴（高）。没有音乐时每 0.5 秒一下，和 tock 轮流；猜拳、休息处、开场都能用",
+   "how": "tick: a wheel tooth, brass on wood"
+  },
+  "tock": {
+   "files": [
+    "tock1.wav",
+    "tock2.wav"
+   ],
+   "vol": 0.49,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.001,
+    0.002
+   ],
+   "note": "答（低）",
+   "how": "tock: the same wheel, the other side"
+  },
+  "wind_up": {
+   "files": [
+    "wind_up.m4a"
+   ],
+   "vol": 0.47,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.408,
+   "note": "发条拧紧：发条球、发条桶预兆时可以叠在 tell 底下；开机关时也能用",
+   "how": "a key winds a spring: teeth faster and higher"
+  },
+  "unwind": {
+   "files": [
+    "unwind.m4a"
+   ],
+   "vol": 0.33,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.61,
+   "note": "发条松掉：小怪晕着的时候放一次",
+   "how": "a spring lets go: teeth slower and lower, a tired wobble"
+  },
+  "hands": {
+   "files": [
+    "hands1.wav",
+    "hands2.wav",
+    "hands3.wav"
+   ],
+   "vol": 0.42,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.25,
+   "loop": false,
+   "peak_at": [
+    0.302,
+    0.304,
+    0.305
+   ],
+   "note": "报时先生的指针转（换表情、换招时）",
+   "how": "his two clock hands slide round: fine metal, a click where they stop"
+  },
+  "hands_up": {
+   "files": [
+    "hands_up.m4a"
+   ],
+   "vol": 0.31,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.303,
+   "note": "报时先生得意（十点十分）：打中你之后",
+   "how": "ten past ten: the hands spring up, D and G"
+  },
+  "hands_down": {
+   "files": [
+    "hands_down.m4a"
+   ],
+   "vol": 0.26,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.557,
+   "note": "报时先生难过（八点二十）：招被偷走之后",
+   "how": "twenty past eight: the hands droop, G and F and D"
+  },
+  "steal": {
+   "files": [
+    "steal1.wav",
+    "steal2.wav",
+    "steal3.wav",
+    "steal4.wav"
+   ],
+   "vol": 0.94,
+   "order": "step",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.172,
+    0.174,
+    0.18,
+    0.181
+   ],
+   "note": "偷到招（fxs steal）。order = step：n 用这一场已经偷到的次数（0 到 3）。放的同一刻把音乐压到 0.15，0.17 秒后用 0.5 秒放回；叮正好落在画面重新动起来的那一帧",
+   "how": "the clock stops with one dry tick; for ten frames nothing but a thin sheet of glass pulled tight; then a pure ding, the card snaps into her fingers, coloured glass falls. Each further steal of a fight rings a step higher: G, Bb, C, D"
+  },
+  "ghost": {
+   "files": [
+    "ghost.wav"
+   ],
+   "vol": 0.4,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.27,
+   "note": "打出偷来的牌（fxs ghost），叠在那一招自己的声音上",
+   "how": "a borrowed shadow steps out: air drawn backwards, a cold glass edge"
+  },
+  "steal_ready": {
+   "files": [
+    "steal_ready.wav"
+   ],
+   "vol": 0.21,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.073,
+   "note": "偷来的牌滑进「下一张」的位置",
+   "how": "the stolen card lies ready: two glass notes"
+  },
+  "step_tile": {
+   "files": [
+    "step_tile1.wav",
+    "step_tile2.wav",
+    "step_tile3.wav"
+   ],
+   "vol": 0.44,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.1,
+   "loop": false,
+   "peak_at": [
+    0.002,
+    0.002,
+    0.002
+   ],
+   "note": "脚步，石地",
+   "how": "shoes on marble"
+  },
+  "step_wood": {
+   "files": [
+    "step_wood1.wav",
+    "step_wood2.wav",
+    "step_wood3.wav"
+   ],
+   "vol": 0.37,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.1,
+   "loop": false,
+   "peak_at": [
+    0.001,
+    0,
+    0
+   ],
+   "note": "脚步，木板、书柜、齿轮台",
+   "how": "shoes on boards"
+  },
+  "jump": {
+   "files": [
+    "jump1.wav",
+    "jump2.wav"
+   ],
+   "vol": 0.4,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.013,
+    0.018
+   ],
+   "note": "起跳",
+   "how": "a light jump: cloth, a breath"
+  },
+  "land": {
+   "files": [
+    "land1.wav",
+    "land2.wav"
+   ],
+   "vol": 0.42,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.1,
+   "loop": false,
+   "peak_at": [
+    0,
+    0
+   ],
+   "note": "落地",
+   "how": "lands on her toes"
+  },
+  "atk": {
+   "files": [
+    "atk1.wav",
+    "atk2.wav"
+   ],
+   "vol": 0.67,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.054,
+    0.054
+   ],
+   "note": "普攻第一、二下（4 帧后判定）",
+   "how": "parasol, first two strokes: closed, quick"
+  },
+  "atk_pop": {
+   "files": [
+    "atk_pop1.wav",
+    "atk_pop2.wav"
+   ],
+   "vol": 0.98,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.087,
+    0.087
+   ],
+   "note": "普攻第三下（6 帧后判定）",
+   "how": "third stroke: the parasol pops open in their face"
+  },
+  "hit": {
+   "files": [
+    "hit1.wav",
+    "hit2.wav",
+    "hit3.wav",
+    "hit4.wav",
+    "hit5.wav",
+    "hit6.wav"
+   ],
+   "vol": 0.99,
+   "order": "climb",
+   "poly": 4,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.005,
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.016
+   ],
+   "note": "打中（轻的）；停 1.2 秒从头来",
+   "how": "crisp edge, solid body, one note that climbs G Bb C D F G"
+  },
+  "hit_big": {
+   "files": [
+    "hit_big1.wav",
+    "hit_big2.wav"
+   ],
+   "vol": 0.99,
+   "order": "random",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.002,
+    0.003
+   ],
+   "note": "打中（big）",
+   "how": "the heavy blow: deeper, wood and brass give way"
+  },
+  "block": {
+   "files": [
+    "block1.wav",
+    "block2.wav"
+   ],
+   "vol": 0.82,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.004
+   ],
+   "note": "打在抱钟的盾正面",
+   "how": "on the clock face he carries: a round dead ring"
+  },
+  "dodge": {
+   "files": [
+    "dodge1.wav",
+    "dodge2.wav"
+   ],
+   "vol": 0.57,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.008,
+    0.021
+   ],
+   "note": "闪避",
+   "how": "she slides under it: silk along the floor"
+  },
+  "hurt": {
+   "files": [
+    "hurt1.wav",
+    "hurt2.wav"
+   ],
+   "vol": 0.95,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.003
+   ],
+   "note": "自己挨打",
+   "how": "hit: short, dull, glass rattles somewhere"
+  },
+  "heal": {
+   "files": [
+    "heal.m4a"
+   ],
+   "vol": 0.24,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.162,
+   "note": "回血、暖茶生效",
+   "how": "a little better: G Bb D on warm wood"
+  },
+  "card": {
+   "files": [
+    "card1.wav",
+    "card2.wav"
+   ],
+   "vol": 0.64,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0,
+    0.001
+   ],
+   "note": "打出任何一张招式（叠在那一招的声音上）",
+   "how": "a card is played: thumb and paper"
+  },
+  "card_ready": {
+   "files": [
+    "card_ready.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "下一张能打了（0.6 秒到）",
+   "how": "the next card is ready"
+  },
+  "riffle": {
+   "files": [
+    "riffle1.wav",
+    "riffle2.wav",
+    "riffle3.wav"
+   ],
+   "vol": 0.45,
+   "order": "random",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.157,
+    0.157,
+    0.159
+   ],
+   "note": "洗牌：每张 0.2 秒，洗几张就放几次",
+   "how": "one card through the riffle"
+  },
+  "deck_ready": {
+   "files": [
+    "deck_ready.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.143,
+   "note": "洗好了",
+   "how": "the deck is squared and ready: tap, tap, G"
+  },
+  "heavy_swing": {
+   "files": [
+    "heavy_swing.wav"
+   ],
+   "vol": 0.76,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.055,
+   "note": "重挥，7 帧判定",
+   "how": "a long heavy swing"
+  },
+  "thrust": {
+   "files": [
+    "thrust.wav"
+   ],
+   "vol": 0.73,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.011,
+   "note": "前刺，6 帧判定",
+   "how": "a straight thrust"
+  },
+  "stab": {
+   "files": [
+    "stab.wav"
+   ],
+   "vol": 0.66,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.013,
+   "note": "连刺的每一下。rate 每下加 0.05",
+   "how": "one quick stab"
+  },
+  "spark_card": {
+   "files": [
+    "spark_card.wav"
+   ],
+   "vol": 0.57,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.042,
+   "note": "火星",
+   "how": "a fan of sparks"
+  },
+  "fireroll": {
+   "files": [
+    "fireroll.wav"
+   ],
+   "vol": 0.45,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.041,
+   "note": "火路",
+   "how": "a ball of fire rolls away"
+  },
+  "stoke": {
+   "files": [
+    "stoke.wav"
+   ],
+   "vol": 0.8,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.267,
+   "note": "添柴",
+   "how": "more wood on it: the flames take a breath"
+  },
+  "ignite": {
+   "files": [
+    "ignite.wav"
+   ],
+   "vol": 0.97,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.181,
+   "note": "引爆，10 帧判定。最响的几个之一",
+   "how": "everything that burns goes up at once"
+  },
+  "burn": {
+   "files": [
+    "burn.wav"
+   ],
+   "vol": 0.34,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.08,
+   "loop": false,
+   "peak_at": 0.012,
+   "note": "燃烧跳一次。同时好几个只放两个",
+   "how": "a small flame bites"
+  },
+  "gather": {
+   "files": [
+    "gather.wav"
+   ],
+   "vol": 0.35,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.406,
+   "note": "收拢",
+   "how": "silk ribbons pull everybody in"
+  },
+  "spin": {
+   "files": [
+    "spin.wav"
+   ],
+   "vol": 0.33,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.042,
+   "note": "旋伞，绕四圈",
+   "how": "the parasol turns like a big wheel"
+  },
+  "hammer": {
+   "files": [
+    "hammer.wav"
+   ],
+   "vol": 0.99,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.201,
+   "note": "落锤，12 帧判定",
+   "how": "the parasol comes down like a hammer: falls 0.2 s, lands"
+  },
+  "push": {
+   "files": [
+    "push.wav"
+   ],
+   "vol": 0.92,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "弹开，4 帧判定",
+   "how": "both sides thrown back: a round push of air"
+  },
+  "guard": {
+   "files": [
+    "guard.wav"
+   ],
+   "vol": 0.65,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.011,
+   "note": "撑伞",
+   "how": "the parasol snaps open as a shield"
+  },
+  "counter": {
+   "files": [
+    "counter.wav"
+   ],
+   "vol": 1,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.01,
+   "note": "撑伞挡下来、反打（fxs counter）",
+   "how": "caught on the parasol and given back"
+  },
+  "quick": {
+   "files": [
+    "quick.wav"
+   ],
+   "vol": 0.28,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.118,
+   "note": "快手",
+   "how": "quick hands: three taps, higher and higher"
+  },
+  "finisher": {
+   "files": [
+    "finisher.wav"
+   ],
+   "vol": 0.9,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.14,
+   "note": "尾击，9 帧判定。连击越多 v 越大（0.7 到 1）",
+   "how": "a crossed cut that pays for the whole chain"
+  },
+  "tea": {
+   "files": [
+    "tea.wav"
+   ],
+   "vol": 0.47,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.009,
+   "note": "暖茶",
+   "how": "a very polite splash of tea"
+  },
+  "pillar": {
+   "files": [
+    "pillar.wav"
+   ],
+   "vol": 0.99,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.166,
+   "note": "压轴，是最后一张时。不是最后一张就用 heavy_swing",
+   "how": "the last card of the deck: a pillar of light, all bells"
+  },
+  "empty_hand": {
+   "files": [
+    "empty_hand.wav"
+   ],
+   "vol": 0.94,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.113,
+   "note": "见底",
+   "how": "nothing left in the hand: cards fan out like a blade"
+  },
+  "echo": {
+   "files": [
+    "echo.m4a"
+   ],
+   "vol": 0.33,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "回味，后面接上一招",
+   "how": "once more: the same thing heard from the next room"
+  },
+  "tell_40": {
+   "files": [
+    "tell_40.wav"
+   ],
+   "vol": 0.28,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.316,
+   "note": "「要打你了」：亮琥珀色那一刻放。落钟 0.40 秒，放完正好出手；被打断就停掉",
+   "how": "DANGER: breath and trembling reed, D tightening to E flat, cut off just before the blow"
+  },
+  "tell_55": {
+   "files": [
+    "tell_55.wav"
+   ],
+   "vol": 0.35,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.466,
+   "note": "「要打你了」：亮琥珀色那一刻放。飞扑、三连 0.55 秒，放完正好出手；被打断就停掉",
+   "how": "DANGER: breath and trembling reed, D tightening to E flat, cut off just before the blow"
+  },
+  "tell_60": {
+   "files": [
+    "tell_60.wav"
+   ],
+   "vol": 0.3,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.483,
+   "note": "「要打你了」：亮琥珀色那一刻放。铃铛、横扫、报时 0.60 秒，放完正好出手；被打断就停掉",
+   "how": "DANGER: breath and trembling reed, D tightening to E flat, cut off just before the blow"
+  },
+  "tell_70": {
+   "files": [
+    "tell_70.wav"
+   ],
+   "vol": 0.27,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.638,
+   "note": "「要打你了」：亮琥珀色那一刻放。撞钟 0.70；穿堂 0.72 用它，rate 0.97 秒，放完正好出手；被打断就停掉",
+   "how": "DANGER: breath and trembling reed, D tightening to E flat, cut off just before the blow"
+  },
+  "tell_75": {
+   "files": [
+    "tell_75.wav"
+   ],
+   "vol": 0.27,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.698,
+   "note": "「要打你了」：亮琥珀色那一刻放。震地、摆锤 0.75 秒，放完正好出手；被打断就停掉",
+   "how": "DANGER: breath and trembling reed, D tightening to E flat, cut off just before the blow"
+  },
+  "star": {
+   "files": [
+    "star.wav"
+   ],
+   "vol": 0.13,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.006,
+   "note": "「破绽」：转星时循环放",
+   "how": "OPEN: glass notes D F G F going round"
+  },
+  "ball_leap": {
+   "files": [
+    "ball_leap.wav"
+   ],
+   "vol": 0.57,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.054,
+   "note": "发条球 飞扑",
+   "how": "a spring ball rolls at you"
+  },
+  "bell_throw": {
+   "files": [
+    "bell_throw.wav"
+   ],
+   "vol": 0.38,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.051,
+   "note": "敲钟徒 铃铛",
+   "how": "a small bell thrown"
+  },
+  "dial_charge": {
+   "files": [
+    "dial_charge.wav"
+   ],
+   "vol": 0.62,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.042,
+   "note": "抱钟的 撞钟",
+   "how": "the clock face comes through like a door"
+  },
+  "dial_stuck": {
+   "files": [
+    "dial_stuck.wav"
+   ],
+   "vol": 0.66,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.016,
+   "note": "抱钟的 撞空，钟面卡住",
+   "how": "and is stuck in the floor, humming"
+  },
+  "cask_slam": {
+   "files": [
+    "cask_slam.wav"
+   ],
+   "vol": 0.96,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "发条桶 震地",
+   "how": "the barrel lands: hoops, springs, the whole floor"
+  },
+  "long_lash": {
+   "files": [
+    "long_lash1.wav",
+    "long_lash2.wav",
+    "long_lash3.wav"
+   ],
+   "vol": 0.78,
+   "order": "step",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.021,
+    0.012,
+    0.022
+   ],
+   "note": "长臂 三连：第几下用第几个",
+   "how": "one long arm, like the hand of a clock"
+  },
+  "long_pull": {
+   "files": [
+    "long_pull.wav"
+   ],
+   "vol": 0.57,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.03,
+   "note": "长臂 摆锤",
+   "how": "the arm reaches across the room and pulls"
+  },
+  "keeper_sweep": {
+   "files": [
+    "keeper_sweep.wav"
+   ],
+   "vol": 0.92,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.034,
+   "note": "报时先生 横扫",
+   "how": "his long sleeve sweeps the stage"
+  },
+  "bell_fall": {
+   "files": [
+    "bell_fall.wav"
+   ],
+   "vol": 0.79,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.623,
+   "note": "报时先生 落钟：每一口放一次，0.62 秒落地",
+   "how": "three small bells let go above you: falls 0.62 s and lands on the floor"
+  },
+  "keeper_dash": {
+   "files": [
+    "keeper_dash.wav"
+   ],
+   "vol": 0.58,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.077,
+   "note": "报时先生 穿堂",
+   "how": "from one end to the other"
+  },
+  "keeper_strike": {
+   "files": [
+    "keeper_strike.wav"
+   ],
+   "vol": 0.68,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.041,
+   "note": "报时先生 报时",
+   "how": "he strikes: one deep bell, two waves run along the floor"
+  },
+  "phase2": {
+   "files": [
+    "phase2.m4a"
+   ],
+   "vol": 0.55,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.161,
+   "note": "报时先生 换阶段，1.6 秒",
+   "how": "half his strength: the hands race round once, pockets fall open, the clock face glows"
+  },
+  "foe_in": {
+   "files": [
+    "foe_in1.m4a",
+    "foe_in2.m4a"
+   ],
+   "vol": 0.47,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.2,
+   "loop": false,
+   "peak_at": [
+    0,
+    0.005
+   ],
+   "note": "小怪上场",
+   "how": "comes out of the wall: a door, a key turns twice"
+  },
+  "ball_die": {
+   "files": [
+    "ball_die.wav"
+   ],
+   "vol": 0.64,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.042,
+   "note": "发条球散架",
+   "how": "parts jump apart: springs, small brass wheels rolling off"
+  },
+  "ringer_die": {
+   "files": [
+    "ringer_die.wav"
+   ],
+   "vol": 0.53,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.053,
+   "note": "敲钟徒散架",
+   "how": "parts jump apart: springs, small brass wheels rolling off"
+  },
+  "dial_die": {
+   "files": [
+    "dial_die.wav"
+   ],
+   "vol": 0.63,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.041,
+   "note": "抱钟的散架",
+   "how": "parts jump apart: springs, small brass wheels rolling off"
+  },
+  "cask_die": {
+   "files": [
+    "cask_die.wav"
+   ],
+   "vol": 0.67,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.006,
+   "note": "发条桶散架",
+   "how": "parts jump apart: springs, small brass wheels rolling off"
+  },
+  "long_die": {
+   "files": [
+    "long_die.m4a"
+   ],
+   "vol": 0.72,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "长臂（精英）倒下",
+   "how": "the long one folds up: a grandfather clock runs down"
+  },
+  "keeper_end": {
+   "files": [
+    "keeper_end.m4a"
+   ],
+   "vol": 0.97,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.753,
+   "note": "报时先生倒下。之后音乐的三声钟才落主音",
+   "how": "his hands go loose, the pockets empty themselves, he takes a bow; far up the big clock moves by one"
+  },
+  "chain": {
+   "files": [
+    "chain1.m4a",
+    "chain2.m4a"
+   ],
+   "vol": 0.24,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.4,
+   "loop": false,
+   "peak_at": [
+    0.32,
+    0.256
+   ],
+   "note": "吊灯荡过中间",
+   "how": "the chandelier swings past on its chain"
+  },
+  "lamp_hit": {
+   "files": [
+    "lamp_hit.wav"
+   ],
+   "vol": 0.97,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "吊灯撞到人",
+   "how": "the chandelier hits: iron and cut glass"
+  },
+  "board_loose": {
+   "files": [
+    "board_loose.wav"
+   ],
+   "vol": 0.75,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "齿轮台站久了开始松（0.5 秒后翻）",
+   "how": "a gear plate comes loose: two clacks and a shiver"
+  },
+  "board_flip": {
+   "files": [
+    "board_flip.wav"
+   ],
+   "vol": 0.79,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.127,
+   "note": "齿轮台翻下去",
+   "how": "the plate turns over"
+  },
+  "door": {
+   "files": [
+    "door.m4a"
+   ],
+   "vol": 0.7,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "选门、进下一层",
+   "how": "a heavy door swings open"
+  },
+  "pick": {
+   "files": [
+    "pick.m4a"
+   ],
+   "vol": 0.37,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.145,
+   "note": "三选一，拿了一张",
+   "how": "taken: the card slides in, D and G"
+  },
+  "skip": {
+   "files": [
+    "skip.wav"
+   ],
+   "vol": 0.26,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "这次不拿",
+   "how": "no thank you"
+  },
+  "relic": {
+   "files": [
+    "relic.m4a"
+   ],
+   "vol": 0.25,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.092,
+   "note": "拿到遗物",
+   "how": "something rare: a small music of G D G Bb"
+  },
+  "burn_card": {
+   "files": [
+    "burn_card.m4a"
+   ],
+   "vol": 0.41,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.152,
+   "note": "休息处删一张牌",
+   "how": "one card less: it curls up in the fire"
+  },
+  "rest_tea": {
+   "files": [
+    "rest_tea.m4a"
+   ],
+   "vol": 0.31,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.124,
+   "note": "休息处喝茶。她还没喝到，所以没有那一口",
+   "how": "tea by the fire: pouring, the cup on its saucer"
+  },
+  "floor_clear": {
+   "files": [
+    "floor_clear.m4a"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.323,
+   "note": "打赢一层",
+   "how": "one floor done: G Bb D G"
+  },
+  "lose": {
+   "files": [
+    "lose.m4a"
+   ],
+   "vol": 0.36,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.303,
+   "note": "倒下。音乐先淡出 0.4 秒",
+   "how": "she sits down on the stairs; the clock slows and stops"
+  },
+  "top": {
+   "files": [
+    "top.m4a"
+   ],
+   "vol": 0.65,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.631,
+   "note": "登顶：钟走了。如果音乐已经接了首领曲的收尾（那里也有三声钟），就不要放这个",
+   "how": "three o clock: three bells, wheels everywhere start to turn"
+  }
+ }
+}

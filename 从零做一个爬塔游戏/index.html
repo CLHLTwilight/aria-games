@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>一层一层</title>
+<style>
+  @font-face { font-family: PX; src: url(fonts/pixel.woff2) format('woff2'); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #190b20; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+</style>
+<body><canvas id="c"></canvas>
+<script src="cards.js"></script>
+<script src="rooms.js"></script>
+<script src="face.js"></script>
+<script src="game.js"></script>
+<script src="wild.js"></script>
+<script src="art-list.js"></script>
+<script src="paint.js"></script>
+<script src="sound.js"></script>
+<script>
+// 键盘和触屏都接在这里；逻辑固定一秒 60 步，画面跟着屏幕刷新
+// M 键静音。网址后面可以加：?seed=数字 固定一局　?touch 显示触屏按钮
+const Q = new URLSearchParams(location.search), cv = document.getElementById('c'), g = cv.getContext('2d'), D = window.TowerPaint;
+let touch = matchMedia('(pointer: coarse)').matches || Q.has('touch'), view = { s: 1, ox: 0, oy: 0 }, goal = null;
+const make = () => new Tower.Game({ seed: Q.has('seed') ? +Q.get('seed') : Date.now() % 1e6, steal: Q.get('steal') !== 'off', wild: Q.get('wild') !== '0' });
+window.G = make();
+const SOUND = window.SOUND = new TowerSound(); if (!Q.has('still')) SOUND.load();
+
+const KEY = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyJ: 'atk', KeyK: 'card', Space: 'dodge' };
+const held = {}, tap = {}, fingers = new Map(); let lastSide = 0; // tap：按得再快也至少算一步
+const press = (k) => { held[k] = 1; tap[k] = 1; goal = null; if (k === 'left') lastSide = -1; if (k === 'right') lastSide = 1; };
+for (const n of ['keydown', 'pointerdown', 'touchend']) addEventListener(n, () => SOUND.wake(), { passive: true, capture: true });
+document.addEventListener('visibilitychange', () => { const c = SOUND.M && SOUND.M.ctx; if (c) document.hidden ? c.suspend() : c.resume(); });
+addEventListener('keydown', (e) => { if (e.code === 'KeyM') return SOUND.toggle(); const k = KEY[e.code]; if (!k) return; e.preventDefault(); if (!e.repeat) press(k); });
+addEventListener('keyup', (e) => { const k = KEY[e.code]; if (k) held[k] = 0; });
+addEventListener('blur', () => { for (const k in held) held[k] = 0; fingers.clear(); });
+addEventListener('contextmenu', (e) => e.preventDefault());
+
+const button = (x, y) => { const B = D.buttons(cv.width, cv.height), r = cv.width / innerWidth; x *= r; y *= r; let best = null, q = 1.28; for (const k in B) { const d = Math.hypot(x - B[k][0], y - B[k][1]) / B[k][2]; if (d < q) { q = d; best = k; } } return best; };
+cv.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); if (e.pointerType === 'touch') touch = true; const G = window.G; if (G.mode === '登顶' || G.mode === '倒下') { tap.atk = 1; return; }
+  const k = touch ? button(e.clientX, e.clientY) : null; if (k) { fingers.set(e.pointerId, k); tap[k] = 1; goal = null; if (k === 'left') lastSide = -1; if (k === 'right') lastSide = 1; return; }
+  if (G.mode !== '打') { const r = cv.width / innerWidth, x = (e.clientX * r - view.ox) / view.s; let b = -1, q = 34; G.spots.forEach((s, i) => { const d = Math.abs(s.x - x); if (d < q) { q = d; b = i; } }); if (b >= 0) goal = G.spots[b]; } // 点一下牌或门，她自己走过去拿
+});
+cv.addEventListener('pointermove', (e) => { const o = fingers.get(e.pointerId); if (o !== 'left' && o !== 'right') return; const k = button(e.clientX, e.clientY); if (k === 'left' || k === 'right') { fingers.set(e.pointerId, k); lastSide = k === 'left' ? -1 : 1; } }); // 拇指左右滑
+for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => fingers.delete(e.pointerId));
+
+function input() {
+  const F = new Set(fingers.values()), on = (k) => !!(held[k] || tap[k] || F.has(k)), l = on('left'), r = on('right'), G = window.G;
+  const i = { x: l && r ? lastSide : l ? -1 : r ? 1 : 0, up: on('up'), down: on('down'), atk: on('atk'), dodge: on('dodge'), card: on('card') }; for (const k in tap) tap[k] = 0;
+  if (goal && G.mode !== '打' && G.spots.includes(goal)) { const d = goal.x - G.p.x; if (Math.abs(d) > 7) i.x = Math.sign(d); else { i.atk = true; goal = null; } } else goal = null; return i;
+}
+function step() { const G = window.G, i = input(); if ((G.mode === '登顶' || G.mode === '倒下') && i.atk && G.sceneT > (G.mode === '登顶' ? 3.4 : 1.4)) { window.G = make(); return; } G.step(1 / 60, i); SOUND.feed(G); }
+function paint() { const r = Math.min(3, devicePixelRatio || 1), w = Math.round(innerWidth * r), h = Math.round(innerHeight * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } view = D.draw(g, window.G, w, h, { touch, down: new Set(fingers.values()) }); }
+let last = 0, acc = 0;
+function loop(t) { acc = Math.min(.1, acc + (t - (last || t)) / 1000); last = t; while (acc >= 1 / 60) { step(); acc -= 1 / 60; } paint(); requestAnimationFrame(loop); }
+const start = () => requestAnimationFrame(loop);
+Promise.all([D.load(), document.fonts.load('12px PX', '一层')]).then(start, start);
+</script>
+</html>

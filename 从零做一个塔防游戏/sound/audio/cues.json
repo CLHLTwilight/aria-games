@@ -1,0 +1,413 @@
+{
+ "td": {
+  "len": 77.8,
+  "music_end": 75.4,
+  "loop": [
+   2.56,
+   75.36
+  ],
+  "bpm": 276.923,
+  "meter": "6/8",
+  "key": "E minor",
+  "marks": {
+   "A": 0,
+   "A again": 10.4,
+   "lamplight": 20.8,
+   "stop and listen": 31.2,
+   "low": 36.4,
+   "they come in line": 46.8,
+   "A all": 57.2,
+   "back into the dark": 67.6
+  },
+  "bpm_note": "eighth notes",
+  "loop_samples_44100": [
+   112896,
+   3323376
+  ],
+  "bars": [
+   0,
+   1.3,
+   2.6,
+   3.9,
+   5.2,
+   6.5,
+   7.8,
+   9.1,
+   10.4,
+   11.7,
+   13,
+   14.3,
+   15.6,
+   16.9,
+   18.2,
+   19.5,
+   20.8,
+   22.1,
+   23.4,
+   24.7,
+   26,
+   27.3,
+   28.6,
+   29.9,
+   31.2,
+   32.5,
+   33.8,
+   35.1,
+   36.4,
+   37.7,
+   39,
+   40.3,
+   41.6,
+   42.9,
+   44.2,
+   45.5,
+   46.8,
+   48.1,
+   49.4,
+   50.7,
+   52,
+   53.3,
+   54.6,
+   55.9,
+   57.2,
+   58.5,
+   59.8,
+   61.1,
+   62.4,
+   63.7,
+   65,
+   66.3,
+   67.6,
+   68.9,
+   70.2,
+   71.5,
+   72.8,
+   74.1,
+   75.4
+  ],
+  "tea": [
+   [
+    20.8,
+    "E5",
+    "rhythm 1 0.5 1.5 2.5"
+   ]
+  ],
+  "tune": "G4:2 E4:1 G4:2 E4:1 | F#4:1' G4:1' A4:1' B4:2 r:1 | C5:2 A4:1 C5:2 A4:1 | B4:1' A4:1' F#4:1' D#4:2 r:1 | G4:2 E4:1 G4:2 E4:1 | F#4:1' G4:1' A4:1' B4:2 D5:1 | C5:1' B4:1' A4:1' G4:2 F#4:1 | E4:3 r:3",
+  "stems": [
+   {
+    "name": "calm",
+    "what": "clarinet and bassoon with the tune, plucked bass, celesta, harp",
+    "file": "td-1-calm.m4a",
+    "lufs": -21.8,
+    "peak": -8
+   },
+   {
+    "name": "fight",
+    "what": "muted trumpet answers, off-beats, low spiccato, side drum and bass drum",
+    "file": "td-2-fight.m4a",
+    "lufs": -24.7,
+    "peak": -9.6
+   },
+   {
+    "name": "peak",
+    "what": "violins on the tune, trombones, timpani, the high sparks",
+    "file": "td-3-peak.m4a",
+    "lufs": -20,
+    "peak": -8
+   }
+  ],
+  "lufs": -17,
+  "peak": -3.5
+ },
+ "td_boss": {
+  "len": 60.2,
+  "music_end": 57.6,
+  "loop": [
+   2.36,
+   55.16
+  ],
+  "bpm": 300,
+  "meter": "6/8",
+  "key": "E minor",
+  "marks": {
+   "steps": 0,
+   "one shadow": 4.8,
+   "two shadows": 14.4,
+   "the coat opens": 24,
+   "breath": 33.6,
+   "all three": 38.4,
+   "again": 48,
+   "beaten": 55.2
+  },
+  "bpm_note": "eighth notes",
+  "loop_samples_44100": [
+   104076,
+   2432556
+  ],
+  "bars": [
+   0,
+   1.2,
+   2.4,
+   3.6,
+   4.8,
+   6,
+   7.2,
+   8.4,
+   9.6,
+   10.8,
+   12,
+   13.2,
+   14.4,
+   15.6,
+   16.8,
+   18,
+   19.2,
+   20.4,
+   21.6,
+   22.8,
+   24,
+   25.2,
+   26.4,
+   27.6,
+   28.8,
+   30,
+   31.2,
+   32.4,
+   33.6,
+   34.8,
+   36,
+   37.2,
+   38.4,
+   39.6,
+   40.8,
+   42,
+   43.2,
+   44.4,
+   45.6,
+   46.8,
+   48,
+   49.2,
+   50.4,
+   51.6,
+   52.8,
+   54,
+   55.2,
+   56.4,
+   57.6
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "drive",
+    "what": "low strings, double bass, low piano, timpani, big drums",
+    "file": "td_boss-1-drive.m4a",
+    "lufs": -20.4,
+    "peak": -4.3
+   },
+   {
+    "name": "brass",
+    "what": "the tune in tuba, trombones, horns, trumpets",
+    "file": "td_boss-2-brass.m4a",
+    "lufs": -20,
+    "peak": -7
+   },
+   {
+    "name": "top",
+    "what": "violins, bells, high sparks",
+    "file": "td_boss-3-top.m4a",
+    "lufs": -22.6,
+    "peak": -8.5
+   }
+  ],
+  "lufs": -17,
+  "peak": -2.2
+ },
+ "td_march": {
+  "len": 58.2,
+  "music_end": 56,
+  "loop": [
+   7.96,
+   55.96
+  ],
+  "bpm": 120,
+  "meter": "4/4",
+  "key": "E minor",
+  "marks": {
+   "whistle, once only": 0,
+   "march": 4,
+   "eyes right": 20,
+   "march, all": 36
+  },
+  "loop_samples_44100": [
+   351036,
+   2467836
+  ],
+  "bars": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30,
+   32,
+   34,
+   36,
+   38,
+   40,
+   42,
+   44,
+   46,
+   48,
+   50,
+   52,
+   54,
+   56
+  ],
+  "tea": [
+   [
+    21,
+    "B4",
+    "rhythm 1 1 2 2"
+   ]
+  ],
+  "tune": "G4:.5' E4' G4' E4' F#4' G4' A4:1' | B4:1' F#4:.5' G4' A4' F#4' D#4:1' | C5:.5' A4' C5' A4' B4' A4' F#4:1' | D#4:1' F#4:1' B4:1' r:1 | G4:.5' E4' G4' E4' F#4' G4' A4:1' | B4:1' D5:1' B4:1' G4:1' | C5:.5' B4' A4' C5' B4' G4' F#4:1' | E4:1' B3:1' E4:1' r:1",
+  "stems": [
+   {
+    "name": "band",
+    "what": "clarinet, muted trumpet, bassoon and tuba, drums"
+   }
+  ],
+  "lufs": -17,
+  "peak": -2.5
+ },
+ "td_onsen": {
+  "len": 84.9,
+  "music_end": 81.9,
+  "loop": [
+   3.86,
+   81.86
+  ],
+  "bpm": 92.308,
+  "meter": "3/4",
+  "key": "E major",
+  "marks": {
+   "just the feet": 0,
+   "up to the chin": 31.2,
+   "nobody wants to leave": 46.8
+  },
+  "loop_samples_44100": [
+   170226,
+   3610026
+  ],
+  "bars": [
+   0,
+   1.95,
+   3.9,
+   5.85,
+   7.8,
+   9.75,
+   11.7,
+   13.65,
+   15.6,
+   17.55,
+   19.5,
+   21.45,
+   23.4,
+   25.35,
+   27.3,
+   29.25,
+   31.2,
+   33.15,
+   35.1,
+   37.05,
+   39,
+   40.95,
+   42.9,
+   44.85,
+   46.8,
+   48.75,
+   50.7,
+   52.65,
+   54.6,
+   56.55,
+   58.5,
+   60.45,
+   62.4,
+   64.35,
+   66.3,
+   68.25,
+   70.2,
+   72.15,
+   74.1,
+   76.05,
+   78,
+   79.95,
+   81.9
+  ],
+  "tea": [],
+  "tune": "G#4:2 E4:1 | G#4:2 E4:1 | F#4:1 G#4:1 A4:1 | B4:3 | C#5:2 A4:1 | C#5:2 A4:1 | B4:1 A4:1 F#4:1 | D#4:2 r:1 | G#4:2 E4:1 | G#4:2 E4:1 | F#4:1 G#4:1 A4:1 | B4:2 C#5:1 | C#5:1 B4:1 A4:1 | G#4:2 F#4:1 | E4:3 | -:1 r:2",
+  "stems": [
+   {
+    "name": "band",
+    "what": "clarinet, vibraphone, harp, strings, bassoon"
+   }
+  ],
+  "lufs": -18,
+  "peak": -5.1
+ },
+ "whistle_go": {
+  "len": 1.1,
+  "music_end": 0.5,
+  "loop": null,
+  "bpm": 120,
+  "meter": "4/4",
+  "key": "",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -24,
+  "peak": -16.1
+ },
+ "whistle_down": {
+  "len": 1.35,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 120,
+  "meter": "4/4",
+  "key": "",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -24,
+  "peak": -12.8
+ }
+}

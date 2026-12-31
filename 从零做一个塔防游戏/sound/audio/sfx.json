@@ -1,0 +1,832 @@
+{
+ "_说明": "files 相对 sfx/<游戏>/；vol 直接当增益用；order：one 一个，random 随机挑、别连着用同一个，climb 连着触发就往后走一个、走到头停在最后一个、隔一阵没有就从头来，step 按第几次；poly 最多同时响几个；gap 两次至少隔几秒；peak_at 最响的一下在第几秒",
+ "td": {
+  "step_grass": {
+   "files": [
+    "step_grass1.wav",
+    "step_grass2.wav",
+    "step_grass3.wav",
+    "step_grass4.wav"
+   ],
+   "vol": 0.24,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0.012,
+    0.009,
+    0.013,
+    0.027
+   ],
+   "note": "跑在草地上，脚落地时放一个",
+   "how": "short grass: grains of high noise, a soft heel"
+  },
+  "step_stone": {
+   "files": [
+    "step_stone1.wav",
+    "step_stone2.wav",
+    "step_stone3.wav"
+   ],
+   "vol": 0.34,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.002,
+    0
+   ],
+   "note": "跑在石板路上",
+   "how": "stone path: two damped stone modes and grit"
+  },
+  "step_wood": {
+   "files": [
+    "step_wood1.wav",
+    "step_wood2.wav",
+    "step_wood3.wav"
+   ],
+   "vol": 0.36,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0,
+    0,
+    0.001
+   ],
+   "note": "跑在木桥上",
+   "how": "wooden bridge: three low wood modes"
+  },
+  "step_gravel": {
+   "files": [
+    "step_gravel1.wav",
+    "step_gravel2.wav",
+    "step_gravel3.wav"
+   ],
+   "vol": 0.21,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0.005,
+    0.01,
+    0.002
+   ],
+   "note": "跑在碎石上",
+   "how": "gravel: a handful of stony grains"
+  },
+  "swing": {
+   "files": [
+    "swing1.wav",
+    "swing2.wav",
+    "swing3.wav"
+   ],
+   "vol": 0.92,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.074,
+    0.068,
+    0.085
+   ],
+   "note": "swing 事件。0.07 秒正好是伞打到人的那一帧",
+   "how": "breath drawn in for 0.07 s, then the canopy opens with a round thud of air and a little snap of cloth, flutter dies away"
+  },
+  "hit": {
+   "files": [
+    "hit1.wav",
+    "hit2.wav",
+    "hit3.wav",
+    "hit4.wav",
+    "hit5.wav",
+    "hit6.wav"
+   ],
+   "vol": 0.91,
+   "order": "climb",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.005,
+    0.005,
+    0.009,
+    0.009,
+    0.006,
+    0.004
+   ],
+   "note": "hit 事件（小影子）。连着扇中，音高一级一级往上；2.5 秒没扇中就从头来。和 woo 一起放",
+   "how": "crisp tick, solid soft body, puff of a pillow, and one wooden note that climbs E G A B D E",
+   "reset": 2.5
+  },
+  "woo": {
+   "files": [
+    "woo1.wav",
+    "woo2.wav",
+    "woo3.wav",
+    "woo4.wav"
+   ],
+   "vol": 0.18,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.089,
+    0.026,
+    0.026,
+    0.297
+   ],
+   "note": "影子被扇飞时的一声「呜」，和 hit 同时放。跑的可以调高一点，打伞的调低一点",
+   "how": "a small round \"woo\": pulses through the resonances of an \"oo\", up and away"
+  },
+  "clang": {
+   "files": [
+    "clang1.wav",
+    "clang2.wav"
+   ],
+   "vol": 0.8,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0,
+    0.001
+   ],
+   "note": "clang 事件：扇在树篱、墙上，或者首领没举箱子",
+   "how": "the umbrella meets something that does not move: dull wood, a damped rim"
+  },
+  "umbOff": {
+   "files": [
+    "umbOff.wav"
+   ],
+   "vol": 0.38,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.004,
+   "note": "umbOff 事件：影子的黑伞被掀飞",
+   "how": "cloth turned inside out, then a flutter that tumbles away upwards"
+  },
+  "pick": {
+   "files": [
+    "pick1.wav",
+    "pick2.wav",
+    "pick3.wav",
+    "pick4.wav",
+    "pick5.wav",
+    "pick6.wav"
+   ],
+   "vol": 0.31,
+   "order": "climb",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.017,
+    0.017,
+    0.014,
+    0.014,
+    0.018,
+    0.013
+   ],
+   "note": "pick 事件。连着捡就一级一级往上；1.5 秒没捡到就从头来",
+   "how": "one drop of water and a small glass note, climbing",
+   "reset": 1.5
+  },
+  "brew": {
+   "files": [
+    "brew1.wav",
+    "brew2.wav"
+   ],
+   "vol": 0.21,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.191,
+    0.193
+   ],
+   "note": "brew 事件：茶炉出一滴露水",
+   "how": "three bubbles in the pot, the lid hops, a drop flies out"
+  },
+  "place_lamp": {
+   "files": [
+    "place_lamp.wav"
+   ],
+   "vol": 0.45,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.008,
+   "note": "place 事件 n=1 提灯",
+   "how": "iron foot into the grass, the paper lantern catches light"
+  },
+  "place_stove": {
+   "files": [
+    "place_stove.wav"
+   ],
+   "vol": 0.58,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.001,
+   "note": "place n=2 茶炉",
+   "how": "a small iron stove set down, water sways once"
+  },
+  "place_stone": {
+   "files": [
+    "place_stone.wav"
+   ],
+   "vol": 0.82,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "place n=3 石墩",
+   "how": "a heavy stone drum: low thud, grit"
+  },
+  "place_candle": {
+   "files": [
+    "place_candle.wav"
+   ],
+   "vol": 0.28,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.868,
+   "note": "place n=4 蜡烛。正好 0.9 秒，结尾就是 boom",
+   "how": "wax set down, a match, then the wick: a breath drawn in that grows until the moment of the blast"
+  },
+  "place_chime": {
+   "files": [
+    "place_chime.wav"
+   ],
+   "vol": 0.17,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "place n=5 风铃",
+   "how": "a wooden arch set down, three tubes E, B, G touch each other"
+  },
+  "take": {
+   "files": [
+    "take.wav"
+   ],
+   "vol": 0.48,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.054,
+   "note": "take 事件：收回摆件",
+   "how": "picked up again: a quick lift and two drops coming back"
+  },
+  "no": {
+   "files": [
+    "no.wav"
+   ],
+   "vol": 0.3,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.2,
+   "loop": false,
+   "peak_at": 0.091,
+   "note": "no 事件：露水不够，或者这里不能摆",
+   "how": "two soft knocks going down: not now"
+  },
+  "shoot": {
+   "files": [
+    "shoot1.wav",
+    "shoot2.wav",
+    "shoot3.wav",
+    "shoot4.wav"
+   ],
+   "vol": 0.29,
+   "order": "random",
+   "poly": 4,
+   "gap": 0.04,
+   "loop": false,
+   "peak_at": [
+    0.005,
+    0.003,
+    0.002,
+    0.005
+   ],
+   "note": "shoot 事件。很常响，所以很轻",
+   "how": "a small push of light: glass note with a puff, no edge"
+  },
+  "hurt": {
+   "files": [
+    "hurt1.wav",
+    "hurt2.wav",
+    "hurt3.wav",
+    "hurt4.wav"
+   ],
+   "vol": 0.53,
+   "order": "random",
+   "poly": 4,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "note": "hurt 事件（src = lamp）",
+   "how": "light touches a shadow: a soft pat"
+  },
+  "block": {
+   "files": [
+    "block1.wav",
+    "block2.wav",
+    "block3.wav"
+   ],
+   "vol": 0.51,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0,
+    0
+   ],
+   "note": "block 事件：光被黑伞挡住",
+   "how": "rain on a taut umbrella"
+  },
+  "wallhit": {
+   "files": [
+    "wallhit1.wav",
+    "wallhit2.wav"
+   ],
+   "vol": 0.45,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": [
+    0.002,
+    0.002
+   ],
+   "note": "wallhit 事件",
+   "how": "light on a brick"
+  },
+  "kill": {
+   "files": [
+    "kill1.wav",
+    "kill2.wav",
+    "kill3.wav",
+    "kill4.wav",
+    "kill5.wav",
+    "kill6.wav"
+   ],
+   "vol": 0.52,
+   "order": "climb",
+   "poly": 4,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": [
+    0.017,
+    0.01,
+    0.029,
+    0.018,
+    0.011,
+    0.022
+   ],
+   "note": "kill 事件（小影子）。同时散掉好几只就隔 0.05 秒往上排；2 秒没有就从头来",
+   "how": "the shadow comes apart like smoke: a puff going up, and a note one step higher each time",
+   "reset": 2
+  },
+  "splash": {
+   "files": [
+    "splash1.wav",
+    "splash2.wav"
+   ],
+   "vol": 0.68,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.009,
+    0.014
+   ],
+   "note": "splash 事件：掉进水里",
+   "how": "in it goes: a deep gulp, a splash with a soft top, drops falling back"
+  },
+  "ashore": {
+   "files": [
+    "ashore.wav"
+   ],
+   "vol": 0.26,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.215,
+   "note": "ashore 事件：被冲回岸上，打个冷战",
+   "how": "out of the water, dripping, one cold shiver"
+  },
+  "tell": {
+   "files": [
+    "tell.wav"
+   ],
+   "vol": 0.23,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.2,
+   "loop": false,
+   "peak_at": 0.636,
+   "note": "「要攻击了」：影子胸口变琥珀色时放（f.tell 从 0 变成 0.7 的那一刻，游戏里现在没有事件，请补一个 tell）。放到 0.7 秒正好咬下去",
+   "how": "DANGER, small: a breath drawn in, a reed on B that tightens to C and trembles faster, cut off just before the bite"
+  },
+  "bite": {
+   "files": [
+    "bite1.wav",
+    "bite2.wav",
+    "bite3.wav"
+   ],
+   "vol": 0.79,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.08,
+   "loop": false,
+   "peak_at": [
+    0,
+    0.001,
+    0
+   ],
+   "note": "bite 事件",
+   "how": "a wooden munch"
+  },
+  "star": {
+   "files": [
+    "star.wav"
+   ],
+   "vol": 0.13,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.002,
+   "note": "「破绽」：头上转星的时候循环放（小影子 1.3 秒，首领 3.2 秒），星没了就 0.1 秒淡出",
+   "how": "OPEN: glass notes B D E D going round"
+  },
+  "jump": {
+   "files": [
+    "jump1.wav",
+    "jump2.wav"
+   ],
+   "vol": 0.24,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.048,
+    0.016
+   ],
+   "note": "jump 事件",
+   "how": "a hop: a small \"hup\" and cloth"
+  },
+  "spawn": {
+   "files": [
+    "spawn1.wav",
+    "spawn2.wav",
+    "spawn3.wav"
+   ],
+   "vol": 0.2,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.15,
+   "loop": false,
+   "peak_at": [
+    0.151,
+    0.114,
+    0.157
+   ],
+   "note": "spawn 事件（小影子），也可以在右边亮出是哪一排时放",
+   "how": "steps out of the hedge: leaves pushed aside"
+  },
+  "broken_lamp": {
+   "files": [
+    "broken_lamp.wav"
+   ],
+   "vol": 0.75,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "broken 事件 n=1：灯灭了，那一块突然安静。建议同时把音乐压到 0.45，0.35 秒后放回",
+   "how": "the lantern breaks, the flame is sucked out, and nothing follows"
+  },
+  "broken_stove": {
+   "files": [
+    "broken_stove.wav"
+   ],
+   "vol": 0.61,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.004,
+   "note": "broken n=2",
+   "how": "a cracked pot, water hisses on the coals and dies"
+  },
+  "broken_stone": {
+   "files": [
+    "broken_stone.wav"
+   ],
+   "vol": 0.94,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "broken n=3",
+   "how": "the stone drum falls to pieces"
+  },
+  "broken_chime": {
+   "files": [
+    "broken_chime.wav"
+   ],
+   "vol": 0.44,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "broken n=5",
+   "how": "the wooden arch snaps, three tubes fall in a heap"
+  },
+  "boom": {
+   "files": [
+    "boom.wav"
+   ],
+   "vol": 0.96,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.024,
+   "note": "boom 事件：蜡烛炸开一整排。最响的几个之一",
+   "how": "the breath stops, one bright crack, then a warm roar of fire that runs out along the row, embers"
+  },
+  "spawn_boss": {
+   "files": [
+    "spawn_boss.wav"
+   ],
+   "vol": 0.72,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.461,
+   "note": "spawn 事件（boss）",
+   "how": "a very heavy step, a suitcase set down, its handle clicks"
+  },
+  "step_boss": {
+   "files": [
+    "step_boss1.wav",
+    "step_boss2.wav"
+   ],
+   "vol": 0.53,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.3,
+   "loop": false,
+   "peak_at": [
+    0.009,
+    0.004
+   ],
+   "note": "首领走路，脚落地时放（没有事件，按 boss_move 的帧）",
+   "how": "step of the big one: low thud, leather creaks"
+  },
+  "bossTell": {
+   "files": [
+    "bossTell.wav"
+   ],
+   "vol": 0.4,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.45,
+   "note": "bossTell 事件，满血时：举皮箱 1.5 秒，放完正好砸下来。被扇断时马上停掉它",
+   "how": "DANGER, big: the same breath and reed as the small one with its lower octave under it, a slow lift, leather strains, cut off just before the blow"
+  },
+  "bossTell2": {
+   "files": [
+    "bossTell2.wav"
+   ],
+   "vol": 0.39,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.985,
+   "note": "bossTell 事件，半血以后：1.1 秒",
+   "how": "the same, in a hurry"
+  },
+  "slam": {
+   "files": [
+    "slam.wav"
+   ],
+   "vol": 1,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "slam 事件。最响的几个之一",
+   "how": "the suitcase comes down: a tick, the whole box and the ground, latches rattle, earth settles"
+  },
+  "hit_boss": {
+   "files": [
+    "hit_boss.wav"
+   ],
+   "vol": 0.78,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "hit 事件（boss = 1）：打断举箱子。先停掉 bossTell；0.2 秒砸在自己头上，0.38 秒弹开，0.55 秒起掉袜子",
+   "how": "the umbrella stops him; the suitcase lands on his own head with a hollow bonk, springs open, clack clack, and a heap of socks flops out"
+  },
+  "wall": {
+   "files": [
+    "wall.wav"
+   ],
+   "vol": 0.7,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.103,
+   "note": "wall 事件：墙被砸塌（ground 事件不用另放）",
+   "how": "bricks give way"
+  },
+  "kill_boss": {
+   "files": [
+    "kill_boss.wav"
+   ],
+   "vol": 0.37,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.314,
+   "note": "kill 事件（boss = 1）：坐在箱子上慢慢散成烟",
+   "how": "he sits down on his suitcase, leather sighs, he sighs, and turns to smoke; a low E and B stay a moment"
+  },
+  "enter": {
+   "files": [
+    "enter1.wav",
+    "enter2.wav"
+   ],
+   "vol": 0.27,
+   "order": "step",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.593,
+    0.501
+   ],
+   "note": "enter 事件：影子坐到火炉边叹口气。第 1 只用 1，第 2 只用 2（低一点，底下多一个不安的低音）；第 3 只就是 lose",
+   "how": "two steps on the floorboards, a chair creaks, the fire pops, and a long comfortable sigh"
+  },
+  "win": {
+   "files": [
+    "win.wav"
+   ],
+   "vol": 0.33,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.802,
+   "note": "win 事件：天亮了。音乐先淡出 0.4 秒",
+   "how": "morning: the first notes of the garden tune in E major on celesta and harp, a bird, the parasol folds"
+  },
+  "lose": {
+   "files": [
+    "lose.wav"
+   ],
+   "vol": 0.31,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.414,
+   "note": "lose 事件：坐满了。不吓人，是他们太舒服了。音乐先淡出 0.4 秒",
+   "how": "the fire is theirs: the first notes of the tune, low and slow, three sighs one after the other, the lamp goes down"
+  },
+  "select": {
+   "files": [
+    "select.wav"
+   ],
+   "vol": 0.4,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.04,
+   "loop": false,
+   "peak_at": 0.001,
+   "note": "换选第几种摆件时（没有事件）",
+   "how": "a small wooden tick"
+  },
+  "unlock": {
+   "files": [
+    "unlock.wav"
+   ],
+   "vol": 0.21,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.173,
+   "note": "新摆件解锁时（没有事件）",
+   "how": "something new: three glass notes E B E"
+  },
+  "dig": {
+   "files": [
+    "dig1.wav",
+    "dig2.wav",
+    "dig3.wav"
+   ],
+   "vol": 0.38,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.1,
+   "loop": false,
+   "peak_at": [
+    0.009,
+    0.011,
+    0.003
+   ],
+   "note": "工兵挖一铲。0 秒是铲子插进土里（digger_dig 第 2 格），0.125 秒是土飞起来（第 3 格）",
+   "how": "a spade: the blade goes into the earth (short gritty bite, dull thud, a tick of iron on a pebble), 0.12 s later the clod slides off, crumbs land"
+  },
+  "pour": {
+   "files": [
+    "pour.m4a"
+   ],
+   "vol": 0.4,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.685,
+   "note": "pour 事件：茶炉的热茶灌进沟里。灌满三格大约 1.1 秒，咕嘟声越灌越高",
+   "how": "hot tea into a trench: one gush, a stream that breaks into glugs, every bubble a little higher as the trench fills, soft steam, two late bubbles"
+  },
+  "puff": {
+   "files": [
+    "puff1.wav",
+    "puff2.wav"
+   ],
+   "vol": 0.83,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": [
+    0.022,
+    0.02
+   ],
+   "note": "puff 事件：面粉包落地炸开，或者被扇中、包在自己头上炸开",
+   "how": "a bag of flour bursts: the dull whump of a beaten quilt, no edge at all, then powder rolling out and settling"
+  },
+  "coat": {
+   "files": [
+    "coat.m4a"
+   ],
+   "vol": 0.75,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.121,
+   "note": "coat 事件：首领的大衣哗地掀开（先停掉 bossTell）。0.3 秒箱子落地，后面是大衣慢慢扇动",
+   "how": "a heavy coat thrown open: one wide sweep of thick cloth with its folds turning over, two buttons, at 0.3 s the wooden suitcase drops on the ground and its latches rattle, three slower flaps"
+  }
+ }
+}

@@ -1,0 +1,562 @@
+{
+ "_说明": "files 相对 sfx/<游戏>/；vol 直接当增益用；order：one 一个，random 随机挑、别连着用同一个，climb 连着触发就往后走一个、走到头停在最后一个、隔一阵没有就从头来，step 按第几次；poly 最多同时响几个；gap 两次至少隔几秒；peak_at 最响的一下在第几秒",
+ "moto": {
+  "engine_lo": {
+   "files": [
+    "engine_lo.wav"
+   ],
+   "vol": 0.17,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 1.445,
+   "note": "引擎，低速那条。设 n = 27 + 0.85 × 速度（米每秒，每秒几下），playbackRate = n ÷ 36。速度 22 到 34 之间和 engine_hi 等功率交叉淡化，再快就只剩 hi；两条转速永远相同，只换音色",
+   "how": "slow old twin: 72 soft strokes laid on a circle, pipe resonances 110-900 Hz, a breath of intake, faint valve ticks"
+  },
+  "engine_hi": {
+   "files": [
+    "engine_hi.wav"
+   ],
+   "vol": 0.15,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.502,
+   "note": "引擎，高速那条。同一个 n，playbackRate = n ÷ 60（22 到 62 米每秒正好是 0.76 到 1.33）；松油门或刹车时两条音量都降到 0.6",
+   "how": "the same twin at speed: 120 strokes, tighter and brighter, more intake"
+  },
+  "wind": {
+   "files": [
+    "wind.wav"
+   ],
+   "vol": 0.15,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.215,
+   "note": "风。音量跟速度的平方走，60 米每秒时放满；不用变调。弹射和加速时乘 1.4",
+   "how": "air past the ears: noise that repeats exactly, two slow gusts"
+  },
+  "rain": {
+   "files": [
+    "rain.wav"
+   ],
+   "vol": 0.13,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 1.263,
+   "note": "夜雨高架的雨声，整条路都放",
+   "how": "rain on the road: hundreds of small drops on a circle over a soft hush"
+  },
+  "swing": {
+   "files": [
+    "swing1.wav",
+    "swing2.wav",
+    "swing3.wav"
+   ],
+   "vol": 0.77,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.094,
+    0.09,
+    0.092
+   ],
+   "note": "按 J 起手时放（没有事件）。0.09 秒正好开始判定",
+   "how": "breath for 0.09 s, then a long flat sweep of the closed parasol, silk at the edge"
+  },
+  "hit": {
+   "files": [
+    "hit1.wav",
+    "hit2.wav",
+    "hit3.wav",
+    "hit4.wav",
+    "hit5.wav",
+    "hit6.wav"
+   ],
+   "vol": 0.94,
+   "order": "climb",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.005,
+    0.005,
+    0.005,
+    0.005,
+    0.004,
+    0.006
+   ],
+   "note": "hit 事件；没挨打就一级一级接着升，挨打、摔车从头来（代码里用 n 指定第几个）",
+   "how": "crisp edge, solid body, one wooden note that climbs D F G A C D"
+  },
+  "clang": {
+   "files": [
+    "clang1.wav",
+    "clang2.wav"
+   ],
+   "vol": 0.88,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.007,
+    0.007
+   ],
+   "note": "clang 事件：他抬着手时你先打到他",
+   "how": "two handles meet: short bright metal, D and A with real upper rings"
+  },
+  "throw": {
+   "files": [
+    "throw1.wav",
+    "throw2.wav"
+   ],
+   "vol": 0.38,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.068,
+    0.095
+   ],
+   "note": "按 K 抛出伞时放（没有事件），0.1 秒开始判定",
+   "how": "the parasol flies out handle first, silk ribbon running after it"
+  },
+  "hook": {
+   "files": [
+    "hook.wav"
+   ],
+   "vol": 0.94,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.01,
+   "note": "hook 事件：「铛」",
+   "how": "the hook bites: a clear round clang on D with its fifth and a bright top, the ribbon snaps tight right behind it"
+  },
+  "ribbon": {
+   "files": [
+    "ribbon.wav"
+   ],
+   "vol": 0.21,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.675,
+   "note": "钩着的时候循环放。攒力 h.c 从 0 到 1：playbackRate 0.8 升到 1.5，音量 0.5 升到 1。松手、甩人、断开时马上停",
+   "how": "a silk ribbon under load: fine stick-slip creaks and a low hum on D, on a circle"
+  },
+  "full": {
+   "files": [
+    "full.wav"
+   ],
+   "vol": 0.27,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.3,
+   "loop": false,
+   "peak_at": 0.048,
+   "note": "攒满那一刻（h.c 到 1，没有事件）：现在松手最远",
+   "how": "full: a small glass fifth, D and A"
+  },
+  "fling": {
+   "files": [
+    "fling.wav"
+   ],
+   "vol": 0.51,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.169,
+   "note": "fling 事件。音量乘 0.5 + 0.5 × c",
+   "how": "let go: the ribbon whips, air opens up and rushes past, D rises to A"
+  },
+  "yank": {
+   "files": [
+    "yank1.wav",
+    "yank2.wav"
+   ],
+   "vol": 0.89,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.03,
+    0.025
+   ],
+   "note": "yank 事件：把他横着甩出去。左右声像跟着 side 走",
+   "how": "a sharp pull sideways: ribbon crack, a heavy sweep across"
+  },
+  "yelp": {
+   "files": [
+    "yelp1.wav",
+    "yelp2.wav",
+    "yelp3.wav"
+   ],
+   "vol": 0.2,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.1,
+    0.015,
+    0.091
+   ],
+   "note": "对手被甩飞时，和 yank 同时放。送冰的 rate 0.85，邮差 1.15",
+   "how": "a surprised \"eh?\" that falls away behind"
+  },
+  "boost": {
+   "files": [
+    "boost.wav"
+   ],
+   "vol": 0.34,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.076,
+   "note": "打倒人后的加速（p.boost 从 0 变正，没有事件），比 down 晚 0.12 秒",
+   "how": "free road: air rushing in, a bright D-A-D on the glass"
+  },
+  "tell_ice": {
+   "files": [
+    "tell_ice.wav"
+   ],
+   "vol": 0.37,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.638,
+   "note": "「要打你了」：f.st 变成 wind 的那一刻放（没有事件）。送冰的，抬手 0.70 秒，放完正好打下来；他被打断就停掉",
+   "how": "DANGER: the same breath and trembling reed as in the other games, A tightening to B flat, cut off just before the blow"
+  },
+  "tell_paper": {
+   "files": [
+    "tell_paper.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.545,
+   "note": "「要打你了」：f.st 变成 wind 的那一刻放（没有事件）。送报的，抬手 0.62 秒，放完正好打下来；他被打断就停掉",
+   "how": "DANGER: the same breath and trembling reed as in the other games, A tightening to B flat, cut off just before the blow"
+  },
+  "tell_post": {
+   "files": [
+    "tell_post.wav"
+   ],
+   "vol": 0.34,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.55,
+   "note": "「要打你了」：f.st 变成 wind 的那一刻放（没有事件）。邮差，抬手 0.64 秒，放完正好打下来；他被打断就停掉",
+   "how": "DANGER: the same breath and trembling reed as in the other games, A tightening to B flat, cut off just before the blow"
+  },
+  "star": {
+   "files": [
+    "star.wav"
+   ],
+   "vol": 0.14,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.403,
+   "note": "「破绽」：f.st 是 open 时循环放，1.25 秒",
+   "how": "OPEN: glass notes A C D C going round"
+  },
+  "dodge": {
+   "files": [
+    "dodge1.wav",
+    "dodge2.wav"
+   ],
+   "vol": 0.38,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.063,
+    0.076
+   ],
+   "note": "躲过了：对手打空的那一刻（没有事件）",
+   "how": "his swing meets only air"
+  },
+  "hurt": {
+   "files": [
+    "hurt1.wav",
+    "hurt2.wav"
+   ],
+   "vol": 0.86,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.006
+   ],
+   "note": "hurt 事件",
+   "how": "a blow on the shoulder: dull and short, the teapot jumps"
+  },
+  "crash": {
+   "files": [
+    "crash.wav"
+   ],
+   "vol": 0.84,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.001,
+   "note": "crash 事件：自己摔了。滑 1.3 秒",
+   "how": "over it goes: metal and wood, tyres slide out, tea splashes, one last wheel tick"
+  },
+  "down_ice": {
+   "files": [
+    "down_ice.wav"
+   ],
+   "vol": 0.9,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "down 事件，who = ice",
+   "how": "down he goes; the big block of ice grinds along the road, squeaks, cracks in two"
+  },
+  "down_paper": {
+   "files": [
+    "down_paper.wav"
+   ],
+   "vol": 0.75,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "down 事件，who = paper",
+   "how": "down he goes; a bag of newspapers bursts, sheets flap away"
+  },
+  "down_post": {
+   "files": [
+    "down_post.wav"
+   ],
+   "vol": 0.83,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "down 事件，who = post",
+   "how": "down he goes; the mail bag flies open, letters flutter, his small bell rolls to a stop"
+  },
+  "scrape": {
+   "files": [
+    "scrape1.wav",
+    "scrape2.wav",
+    "scrape3.wav"
+   ],
+   "vol": 0.81,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.3,
+   "loop": false,
+   "peak_at": [
+    0.012,
+    0.005,
+    0.008
+   ],
+   "note": "scrape 事件：蹭护栏或蹭到车身",
+   "how": "handlebar along the railing, a few sparks"
+  },
+  "pass": {
+   "files": [
+    "pass1.wav",
+    "pass2.wav"
+   ],
+   "vol": 0.32,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.15,
+   "loop": false,
+   "peak_at": [
+    0.245,
+    0.259
+   ],
+   "note": "来车或同向车从身边掠过（没有事件）：最近的那一刻是 0.25 秒，请提前 0.25 秒放，声像跟着它从前到旁",
+   "how": "a car goes by: air swells and drops in pitch"
+  },
+  "horn": {
+   "files": [
+    "horn1.wav",
+    "horn2.wav"
+   ],
+   "vol": 0.18,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.6,
+   "loop": false,
+   "peak_at": [
+    0.227,
+    0.016
+   ],
+   "note": "来车离你很近时按一声喇叭（没有事件）",
+   "how": "an old rubber-bulb horn, two notes"
+  },
+  "brake": {
+   "files": [
+    "brake1.wav",
+    "brake2.wav"
+   ],
+   "vol": 0.26,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.4,
+   "loop": false,
+   "peak_at": [
+    0.033,
+    0.074
+   ],
+   "note": "按下刹车的那一刻（没有事件）",
+   "how": "brakes: a soft rubbing squeak, no scream"
+  },
+  "teapot": {
+   "files": [
+    "teapot1.wav",
+    "teapot2.wav",
+    "teapot3.wav",
+    "teapot4.wav"
+   ],
+   "vol": 0.28,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.25,
+   "loop": false,
+   "peak_at": [
+    0.001,
+    0.005,
+    0.009,
+    0.013
+   ],
+   "note": "茶壶晃：压弯到底、过坡、挨打后（没有事件）。茶洒得越多 rate 越高，听着越空",
+   "how": "the china teapot rattles on its box"
+  },
+  "step_road": {
+   "files": [
+    "step_road1.wav",
+    "step_road2.wav",
+    "step_road3.wav"
+   ],
+   "vol": 0.43,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.003,
+    0
+   ],
+   "note": "摔车后跑回车边，脚落地时放",
+   "how": "shoes on asphalt"
+  },
+  "mount": {
+   "files": [
+    "mount.wav"
+   ],
+   "vol": 0.5,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.376,
+   "note": "扶车上车（mount，0.45 秒）",
+   "how": "stands the bike up, sits down, the engine catches"
+  },
+  "count": {
+   "files": [
+    "count.wav"
+   ],
+   "vol": 0.34,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "开场倒数：2.4 秒里每 0.8 秒一下，共三下",
+   "how": "a wooden tick on A"
+  },
+  "go": {
+   "files": [
+    "go.wav"
+   ],
+   "vol": 0.5,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "开跑（phase 变成 race）",
+   "how": "go: D and A together, one stroke of the engine"
+  },
+  "rank_up": {
+   "files": [
+    "rank_up.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.4,
+   "loop": false,
+   "peak_at": 0.075,
+   "note": "名次往前一位（没有事件）",
+   "how": "one place up: A to D"
+  },
+  "win": {
+   "files": [
+    "win.wav"
+   ],
+   "vol": 0.35,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.755,
+   "note": "冲线，第一名。音乐先淡出 0.4 秒",
+   "how": "first at the lighthouse: the horn call of the road in D major, a harp under it, the parasol opens"
+  },
+  "finish": {
+   "files": [
+    "finish.wav"
+   ],
+   "vol": 0.26,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.931,
+   "note": "冲线，不是第一",
+   "how": "across the line, not first: the same call stops half way, a small sigh, the teapot settles"
+  }
+ }
+}

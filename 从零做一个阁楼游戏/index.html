@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>阁楼里</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#150a1c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}canvas{display:block;width:100vw;height:100dvh}</style></head>
+<body><canvas id="c"></canvas>
+<script src="data.js"></script><script src="foes.js"></script><script src="wild.js"></script><script src="game.js"></script><script src="font/font.js"></script><script src="pen.js"></script><script src="sketch-room.js"></script><script src="sketch-her.js"></script><script src="sketch-foes.js"></script><script src="sketch.js"></script><script src="paint-room.js"></script><script src="paint.js"></script><script src="paint-wild.js"></script><script src="art-pack.js"></script><script src="sound.js"></script>
+<script>
+// 操作：WASD 走，方向键丢，空格收回，E 主动道具，回车重来，M 静音。手机横屏：左边走，右边丢，「收」和 E 是按钮。
+// 地址后面可以加：?seed=12 固定一局  &room=9 只玩一张房间（0–23）  &boss=1 只打一个首领（0–2）  &items=orbit,split 开局就带
+const R = globalThis.Rooms, cv = document.getElementById('c'), g = cv.getContext('2d'), Q = new URLSearchParams(location.search), num = (k) => (Q.get(k) === null ? undefined : +Q.get(k));
+let dead = 0; const start = (seed) => new R.Game({ seed, wild: Q.get('wild') !== '0', deaths: dead || num('deaths') || 0, items: (Q.get('items') || '').split(',').filter(Boolean), box: num('room') !== undefined ? { room: num('room'), again: 1 } : num('boss') !== undefined ? { boss: num('boss') } : null });
+let G = window.G = start(num('seed') || (Date.now() % 1e6) + 1), W = 0, H = 0, dpr = 1, K = {}, order = [], ptr = new Map(), fresh = [], ui = {}, touch = matchMedia('(pointer:coarse)').matches; let art = window.art = new R.Sketch(); const snd = window.snd = new R.Sound(); snd.load();
+const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }; addEventListener('resize', size); size();
+const face = (n, d) => new FontFace(n, `url(${d})`).load().then((f) => document.fonts.add(f)).catch(() => { }); let ready = false; window.loaded = Promise.all([face('Xiaolai', R.fontData), face('RoomsPixel', R.pixelData), R.Paint.load()]).then(([, , A]) => { art = window.art = new R.Paint(A); ready = true; last = performance.now(); });
+const again = () => { if (!G.over || G.overT < 0.8) return; if (G.over === '输') dead++; G = window.G = start((Date.now() % 1e6) + 1); }, DIR = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }, NAME = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' };
+addEventListener('visibilitychange', () => snd.sleep(document.hidden));
+addEventListener('keydown', (e) => { if (!snd.woke) snd.wake(); if (e.code === 'KeyM' && !e.repeat) snd.toggle(); if (/^(Arrow|Space|Key[WASDE])/.test(e.code)) e.preventDefault(); if (e.repeat) return; touch = false; K[e.code] = 1; fresh.push(NAME[e.code] || e.code.replace(/^Key/, '')); if (DIR[e.code]) order.push(e.code); if (e.code === 'Enter') again(); });
+addEventListener('keyup', (e) => { K[e.code] = 0; order = order.filter((c) => c !== e.code); }); addEventListener('blur', () => { K = {}; order = []; ptr.clear(); }); addEventListener('contextmenu', (e) => e.preventDefault());
+const near = (b, x, y, m = 10) => Math.hypot(x - b.x, y - b.y) < b.r + m;
+cv.addEventListener('pointerdown', (e) => {
+  if (!snd.woke) snd.wake();   if (G.over) { again(); return; } if (G.console && art.spot) { const q = art.spot(G.console.x, G.console.y); if (Math.hypot(e.clientX - q[0], e.clientY - q[1]) < 46) { fresh.push(R.data.WILD.code[G.code]); touch = e.pointerType !== 'mouse'; return; } } if (e.pointerType === 'mouse') return; touch = true; const L = R.layout(W, H), x = e.clientX, y = e.clientY, k = near(L.back, x, y) ? 'back' : near(L.act, x, y) ? 'act' : x < W / 2 ? 'move' : 'fire', at = k === 'fire' && near(L.pad, x, y) ? L.pad : k === 'move' && near(L.stick, x, y) ? L.stick : null; ptr.set(e.pointerId, { k, x0: at ? at.x : x, y0: at ? at.y : y, x, y });
+});
+cv.addEventListener('pointermove', (e) => { const p = ptr.get(e.pointerId); if (p) { p.x = e.clientX; p.y = e.clientY; } }); for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => ptr.delete(e.pointerId));
+function input() {
+  const o = { mx: (K.KeyD | 0) - (K.KeyA | 0), my: (K.KeyS | 0) - (K.KeyW | 0), fx: 0, fy: 0, back: !!K.Space, act: !!K.KeyE, keys: fresh, touch }, d = DIR[order[order.length - 1]]; fresh = []; if (d) [o.fx, o.fy] = d;
+  for (const p of ptr.values()) { const x = p.x - p.x0, y = p.y - p.y0, l = Math.hypot(x, y); if (p.k === 'back') o.back = true; else if (p.k === 'act') o.act = true; else if (p.k === 'move' && l > 6) { const m = Math.min(1, l / 30); o.mx = x / l * m; o.my = y / l * m; } else if (p.k === 'fire' && l > 9) { if (Math.abs(x) > Math.abs(y)) o.fx = Math.sign(x); else o.fy = Math.sign(y); } } return o;
+}
+let last = performance.now(), acc = 0;
+function frame(t) { if (!ready) { last = t; requestAnimationFrame(frame); return; } acc = Math.min(0.1, acc + (t - last) / 1000); last = t; while (acc >= 1 / 60) { ui = input(); G.step(1 / 60, ui); acc -= 1 / 60; } art.draw(g, G, W, H, dpr, { ...ui, touch }); snd.feed(G); requestAnimationFrame(frame); } requestAnimationFrame(frame);
+</script></body></html>

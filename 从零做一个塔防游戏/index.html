@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>晚安庭院</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--l:env(safe-area-inset-left,0px)}
+html,body{margin:0;height:100%;background:#05040e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#probe{position:fixed;left:0;top:0;width:var(--l);height:0;visibility:hidden}
+#turn{display:none;position:fixed;inset:0;background:#05040e;color:#fff3cf;font:28px TDHand,sans-serif;align-items:center;justify-content:center}
+@media (orientation:portrait) and (max-width:700px){#turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div id="probe"></div><div id="turn">把手机横过来</div>
+<script src="game.js"></script>
+<script src="wild.js"></script>
+<script src="stage.js"></script>
+<script src="art.js"></script>
+<script src="paint.js"></script>
+<script src="paint2.js"></script>
+<script src="sound.js"></script>
+<script>
+// 键盘和触屏 → 输入；固定 1/60 秒推进。网址后面可以加：?level=4 从第四关开始（1–3 第一夜，4–6 第二夜），&seed=7 固定种子，&skip=1 不放开场。
+const Q = new URLSearchParams(location.search), cv = document.getElementById('c'), keys = {}, tap = {}, WILD = Q.get('wild') !== '0' ? 1 : 0, LAST = WILD ? TD.LEVELS.length : 3, SND = new Sound('./sound/'), seen = {};
+let level = +Q.get('level') || 1, G, V; const newSeed = () => +Q.get('seed') || (Math.random() * 1e6 | 0) + 1;
+// 同一关连着输两次，再来时开局多给一半露水；四次多给七成半；六次起多一倍。赢了就恢复
+let lost = { n: 0, k: 0 }; const knows = {}, gift = () => lost.k >= 6 ? 1 : lost.k >= 4 ? .75 : lost.k >= 2 ? .5 : 0;
+function start(n) { level = n; if (lost.n !== n) lost = { n, k: 0 }; G = window.G = new TD.Game(n, newSeed(), { wild: WILD, gift: gift(), knows }); V.reset(); if (V.begin && !seen[n] && !Q.has('skip')) V.begin('intro', G); seen[n] = 1; SND.begin(n, G, V.scene && V.scene.k === 'meeting'); }
+function size() { const d = Math.min(3, devicePixelRatio || 1), w = innerWidth, h = innerHeight; cv.width = Math.round(w * d); cv.height = Math.round(h * d); V.inset = document.getElementById('probe').offsetWidth; V.layout(w, h, d); }
+// 按了键或点了屏幕：开场就跳过；结束了就去下一晚或再来一次
+const next = () => { if (V.busy) { V.skip(); return true; } if (!G.over) return false; if (V.begin ? V.scene && V.ready : G.overT > .9) { SND.cue('select'); lost = G.over === 'win' ? { n: 0, k: 0 } : { n: G.level, k: (lost.n === G.level ? lost.k : 0) + 1 }; start(G.over === 'win' ? (G.level > 10 ? G.level : G.level % LAST + 1) : G.level); } else if (V.skip && V.scene && G.overT > (V.scene.k === 'off' ? 3 : .6)) V.skip(); return true; };      // 影子下班那段，前三秒不让误按跳掉
+const MOVE = { KeyW: 'u', ArrowUp: 'u', KeyS: 'd', ArrowDown: 'd', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
+addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || !G) return; const m = MOVE[e.code]; if (m || e.code === 'Space') e.preventDefault(); if (e.repeat) return; const first = !SND.woke; SND.wake(); if (m) keys[m] = 1; if (V.busy) { if (!first) next(); return; } if (m) return; if (e.code === 'Space') { if (!next()) tap.swing = 1; } else if (e.code === 'Enter') next(); else if (e.code === 'KeyX') tap.take = 1; else if (e.code === 'KeyE') tap.blow = 1; else if (/^(Digit|Numpad)[1-5]$/.test(e.code)) tap.place = +e.code.slice(-1); });
+addEventListener('keyup', (e) => { const m = MOVE[e.code]; if (m) keys[m] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; if (V) V.stick = null; }); document.addEventListener('visibilitychange', () => SND.sleep(document.hidden));
+// 触屏：左边按住就是摇杆，右边是按钮；鼠标也能点按钮
+cv.addEventListener('pointerdown', (e) => { if (!G) return; const first = !SND.woke; SND.wake(); if (e.pointerType !== 'mouse' && !V.touch) { V.touch = true; size(); } if (first && V.busy) return; if (next()) return; const x = e.clientX, y = e.clientY, b = STAGE.hit(V.V, x, y); if (b) { if (b.k === 'place') tap.place = b.n; else tap[b.k] = 1; } else if (V.touch && !V.stick && x < innerWidth - 160) V.stick = { id: e.pointerId, x0: x, y0: y, x, y }; });
+cv.addEventListener('pointermove', (e) => { const k = V && V.stick; if (k && k.id === e.pointerId) { const dx = e.clientX - k.x0, dy = e.clientY - k.y0, d = Math.hypot(dx, dy); if (d > 42) { k.x0 += dx * (1 - 42 / d); k.y0 += dy * (1 - 42 / d); } k.x = e.clientX; k.y = e.clientY; } });
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => { if (V && V.stick && V.stick.id === e.pointerId) V.stick = null; });
+function input() { const o = { x: (keys.r ? 1 : 0) - (keys.l ? 1 : 0), y: (keys.d ? 1 : 0) - (keys.u ? 1 : 0), ...tap }; if (V.stick) { const dx = (V.stick.x - V.stick.x0) / 34, dy = (V.stick.y - V.stick.y0) / 34; if (Math.hypot(dx, dy) > .2) { o.x = dx; o.y = dy; } } delete tap.swing; delete tap.place; delete tap.take; delete tap.blow; return o; }
+let last = 0, acc = 0; const H = 1 / 60;
+function adv(n) { for (let i = 0; i < n; i++) { if (V.busy) { input(); break; } G.step(H, input()); SND.feed(G.ev, G); V.feed(G.ev); G.ev.length = 0; } }
+function frame(t) { const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; acc += dt; const n = Math.floor(acc / H + 1e-6); acc -= n * H; if (n) adv(n); V.draw(G, dt); SND.frame(G); requestAnimationFrame(frame); }
+// 载入时先画一个小月亮和进度
+function wait(n, all) { const c = cv.getContext('2d'), d = Math.min(3, devicePixelRatio || 1), w = cv.width = Math.round(innerWidth * d), h = cv.height = Math.round(innerHeight * d), s = Math.max(2, Math.round(h / 180)); c.fillStyle = '#05040e'; c.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { c.fillStyle = i < n / all * 12 ? '#fff3cf' : '#2a2350'; c.fillRect(Math.round(w / 2) + (i - 6) * 5 * s, Math.round(h / 2), 2 * s, 2 * s); } }
+async function boot() {
+  const T = Q.has('touch') || matchMedia('(pointer:coarse)').matches, font = document.fonts ? Promise.all([document.fonts.load('20px TDHand', '天亮了'), document.fonts.load('12px TDPixel', '空格0')]).catch(() => {}) : 0;
+  wait(0, 1); const A = await Paint.load('art/', wait); await font; V = new Paint(cv, A); window.V = V; V.touch = T; V.onsnd = (n, v, x) => SND.cue(n, v, x, G); addEventListener('resize', size); size(); start(level); SND.load(G); window.ready = 1; if (!Q.has('still')) requestAnimationFrame((t) => { last = t; frame(t); });
+}
+boot();
+</script>
+</body>
+</html>

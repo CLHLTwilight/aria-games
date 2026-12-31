@@ -1,0 +1,610 @@
+{
+ "rooms": {
+  "len": 83.678,
+  "music_end": 81.278,
+  "loop": [
+   4.236667,
+   81.236667
+  ],
+  "bpm": 112.208,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {
+   "left right left right": 0,
+   "again, with company": 17.111,
+   "under the dust sheet": 34.222,
+   "music box": 51.333,
+   "everything out": 59.889
+  },
+  "loop_samples_44100": [
+   186837,
+   3582537
+  ],
+  "bars": [
+   0,
+   2.139,
+   4.278,
+   6.417,
+   8.556,
+   10.694,
+   12.833,
+   14.972,
+   17.111,
+   19.25,
+   21.389,
+   23.528,
+   25.667,
+   27.806,
+   29.944,
+   32.083,
+   34.222,
+   36.361,
+   38.5,
+   40.639,
+   42.778,
+   44.917,
+   47.056,
+   49.194,
+   51.333,
+   53.472,
+   55.611,
+   57.75,
+   59.889,
+   62.028,
+   64.167,
+   66.306,
+   68.444,
+   70.583,
+   72.722,
+   74.861,
+   77,
+   79.139,
+   81.278
+  ],
+  "tea": [
+   [
+    51.33,
+    "E5",
+    "rhythm 1 0.5 1.5 3"
+   ]
+  ],
+  "tune": "C5:.5' E5' C5' E5' D5' G5' D5' G5' | A5:1 Ab5:1 G5:1 r:1 | C5:.5' E5' C5' E5' D5' G5' D5' G5' | E5:1 D#5:1 D5:1 r:1 | F5:.5' A5' F5' A5' E5' G5' E5' G5' | D5:.5' F5' D5' F5' C5' E5' C5' E5' | B4:.5' D5' G5:1 F5:.5' D5' B4:1 | C5:1' G4:1' C5:1' r:1",
+  "stems": [
+   {
+    "name": "calm",
+    "what": "toy piano with the tune, bassoon, music box, plucked bass",
+    "file": "rooms-1-calm.m4a",
+    "lufs": -21.4,
+    "peak": -6.5
+   },
+   {
+    "name": "fight",
+    "what": "xylophone and clarinet, muted trumpet, off-beats, wood and small drums",
+    "file": "rooms-2-fight.m4a",
+    "lufs": -26.1,
+    "peak": -7.1
+   },
+   {
+    "name": "peak",
+    "what": "horns and trombones, violins on the tune, timpani, high sparks",
+    "file": "rooms-3-peak.m4a",
+    "lufs": -19.6,
+    "peak": -5.8
+   }
+  ],
+  "lufs": -17,
+  "peak": -1.9
+ },
+ "rooms_boss": {
+  "len": 63.514,
+  "music_end": 60.914,
+  "loop": [
+   3.766667,
+   57.066667
+  ],
+  "bpm": 126.079,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {
+   "something moves": 0,
+   "low hop": 7.614,
+   "it stands up": 22.843,
+   "everything": 38.071,
+   "beaten": 57.107
+  },
+  "loop_samples_44100": [
+   166110,
+   2516640
+  ],
+  "bars": [
+   0,
+   1.904,
+   3.807,
+   5.711,
+   7.614,
+   9.518,
+   11.421,
+   13.325,
+   15.229,
+   17.132,
+   19.036,
+   20.939,
+   22.843,
+   24.746,
+   26.65,
+   28.554,
+   30.457,
+   32.361,
+   34.264,
+   36.168,
+   38.071,
+   39.975,
+   41.879,
+   43.782,
+   45.686,
+   47.589,
+   49.493,
+   51.396,
+   53.3,
+   55.204,
+   57.107,
+   59.011,
+   60.914
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "drive",
+    "what": "low strings, double bass, low piano, timpani, big drums",
+    "file": "rooms_boss-1-drive.m4a",
+    "lufs": -19.9,
+    "peak": -3.7
+   },
+   {
+    "name": "brass",
+    "what": "the tune in tuba, trombones, horns, trumpets",
+    "file": "rooms_boss-2-brass.m4a",
+    "lufs": -20.4,
+    "peak": -5.3
+   },
+   {
+    "name": "top",
+    "what": "violins, bells, high sparks",
+    "file": "rooms_boss-3-top.m4a",
+    "lufs": -23.5,
+    "peak": -7.8
+   }
+  ],
+  "lufs": -17,
+  "peak": -2.3
+ },
+ "rooms_key1": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -26,
+  "peak": -9.8
+ },
+ "rooms_key2": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -25.2,
+  "peak": -5.3
+ },
+ "rooms_key3": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -24.4,
+  "peak": -5.8
+ },
+ "rooms_key4": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -23.6,
+  "peak": -5.4
+ },
+ "rooms_key5": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -22.8,
+  "peak": -5.5
+ },
+ "rooms_key6": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -22,
+  "peak": -5.7
+ },
+ "rooms_key7": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -21.2,
+  "peak": -4.3
+ },
+ "rooms_key8": {
+  "len": 1.343,
+  "music_end": 0.643,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -20.4,
+  "peak": -6.5
+ },
+ "rooms_low1": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -25,
+  "peak": -13.7
+ },
+ "rooms_low2": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -24.3,
+  "peak": -11.4
+ },
+ "rooms_low3": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -23.6,
+  "peak": -10.1
+ },
+ "rooms_low4": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -22.9,
+  "peak": -9.1
+ },
+ "rooms_low5": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -22.2,
+  "peak": -7.1
+ },
+ "rooms_low6": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -21.5,
+  "peak": -7.6
+ },
+ "rooms_low7": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -20.8,
+  "peak": -7.7
+ },
+ "rooms_low8": {
+  "len": 1.55,
+  "music_end": 0.75,
+  "loop": null,
+  "bpm": 112,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {},
+  "bars": [
+   0
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "one",
+    "what": ""
+   }
+  ],
+  "lufs": -20.1,
+  "peak": -7.6
+ },
+ "rooms_flip": {
+  "len": 27.241,
+  "music_end": 25.241,
+  "loop": [
+   7.58,
+   22.82
+  ],
+  "bpm": 125.984,
+  "meter": "4/4",
+  "key": "C major",
+  "marks": {
+   "up it goes": 0,
+   "it sweeps the room": 1.905,
+   "it lands, not a drop spilled": 22.86
+  },
+  "loop_samples_44100": [
+   334278,
+   1006362
+  ],
+  "bars": [
+   0,
+   1.905,
+   3.81,
+   5.715,
+   7.62,
+   9.525,
+   11.43,
+   13.335,
+   15.24,
+   17.145,
+   19.05,
+   20.955,
+   22.86,
+   24.765
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "all",
+    "what": "the whole orchestra"
+   }
+  ],
+  "lufs": -17,
+  "peak": -3.3
+ },
+ "rooms_flip_low": {
+  "len": 11.924,
+  "music_end": 9.524,
+  "loop": null,
+  "bpm": 126,
+  "meter": "4/4",
+  "key": "C minor",
+  "marks": {
+   "the bigger table": 0,
+   "it comes down": 7.619
+  },
+  "bars": [
+   0,
+   1.905,
+   3.81,
+   5.714,
+   7.619,
+   9.524
+  ],
+  "tea": [],
+  "tune": "",
+  "stems": [
+   {
+    "name": "all",
+    "what": "the boss has the bigger table"
+   }
+  ],
+  "lufs": -17,
+  "peak": -1.9
+ }
+}

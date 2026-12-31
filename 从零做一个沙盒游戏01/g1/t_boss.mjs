@@ -1,0 +1,4 @@
+import { world1 } from './world1.js'; import { Pilot, drive } from './pilot.js';
+const [, , mode = 'fight', ver = 3, sd = 7] = process.argv, G = world1({ seed: +sd, stage: 'boss', ver: +ver, hour: 18.3 }), P = new Pilot(G), p = G.p, B = G.boss; let st = '', hu = 0, h0 = B.hp;
+const r = drive(G, mode === 'mash' ? P.mash(B) : P.fight(B, { mistake: +(process.env.M ?? 1) }), { max: 120, each: () => { if (B.st !== st || G.count.hurt !== hu) { if (process.env.V) console.log((G.t - (G.count.bossT || 0)).toFixed(2), B.move, B.st, 'ph', B.ph, 'dx', (p.x - B.x).toFixed(0), 'y', (576 - p.y).toFixed(0), p.st, 'hp', p.hp, 'B', B.hp, B.hp - h0, G.count.hurt !== hu ? '挨打 ' + G.lastHit : ''); st = B.st; hu = G.count.hurt; h0 = B.hp; } } });
+console.log(mode, 'ver', ver, 'seed', sd, r.v, '时长', ((G.count.bossEnd || G.t) - G.count.bossT).toFixed(1), 'hp', p.hp, 'boss', B.hp, 'hurt', G.count.hurt, 'dodge', G.count.dodge, '出招', B.n, '被打断', B.broken || 0);

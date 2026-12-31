@@ -1,0 +1,49 @@
+// 反馈层：同一下攻击，一层一层加上去。G.fxl = { stop 停顿, shake 震动, parts 碎屑, sound 声音, light 光 }，每项 0/1（shake、parts 可以 >1，用来演加过头）
+import { clamp, lerp, sm } from '../terra.js'; import { vn } from '../tex5.js';
+export const TUNE = { coyote: .10, buffer: .12, up: 6, act: 3, rec: 9, link: 4, stop: .05, stopBig: .09, inv: .8, roll: .30, rollInv: .18, pickup: .55 };
+export const FX_ON = { stop: 1, shake: 1, parts: 1, sound: 1, light: 1 }, FX_OFF = { stop: 0, shake: 0, parts: 0, sound: 0, light: 0 }, FX_MAX = { stop: 3, shake: 4, parts: 5, sound: 1, light: 2 };
+const TAU = 6.2831853;
+export const C = { wood: ['#f0d8b4', '#d8b08a', '#b58a6a', '#8d6149'], stone: ['#c9c6de', '#a8a6c2', '#7d7b9a', '#5f5d7c'], dust: ['#e9dccb', '#cdbba8', '#a89488'], gel: ['#d8ffe0', '#8fe3a2', '#5cc07e'], amber: ['#fff3c4', '#ffd36e', '#ffab3c', '#e4762a'], moth: ['#fff6d0', '#ffd98a', '#c79bff'], bark: ['#a88a78', '#7a5a52', '#5a3f42', '#3c2a34'], leaf: ['#8cc072', '#5d9a5c', '#d8dc8e'], white: ['#ffffff', '#f4e6ff', '#d9b6f2'] };
+// ── 事件：玩法代码只说「打中了什么」，怎么反馈全在这里
+export function strike(G, x, y, dir, o = {}) { // 打中活物
+  const big = o.big ? 1 : 0, k = o.k ?? 1; G.stop(big ? TUNE.stopBig : TUNE.stop); G.shake((big ? 5 : 2.4) * k); G.kick(dir * (big ? 5 : 2.5) * k, big ? 2 : 0); G.fx('hit', x, y, { dir, big, c: o.c || C.white, d: big ? .24 : .18 }); sparks(G, x, y, dir, big ? 13 : 8, o.c || C.white, big ? 260 : 190); if (big) G.fx('ring', x, y, { d: .26, r: 34, c: '#ffffff' });
+}
+export function sparks(G, x, y, dir, n, c, v = 200, o = {}) { const r = G.r; for (let i = 0; i < n * G.pk(); i++) { const a = (dir > 0 ? 0 : Math.PI) + (r() - .5) * (o.w ?? 1.7), s = v * (.4 + .8 * r()); G.part({ k: 'spark', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40, g: 300, c: c[r() * c.length | 0], s: 1 + (r() < .3 ? 1 : 0), d: .16 + r() * .2, glow: 1 }); } }
+export function chips(G, x, y, dir, n, c, o = {}) { const r = G.r; for (let i = 0; i < n * G.pk(); i++) { const a = -1.57 + (dir || 0) * .7 + (r() - .5) * (o.w ?? 1.8), s = (o.v || 130) * (.4 + .9 * r()); G.part({ k: 'chip', x: x + (r() - .5) * (o.x || 6), y: y + (r() - .5) * (o.y || 6), vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 520, c: c[r() * c.length | 0], s: 2 + (r() * (o.s || 2) | 0), d: .6 + r() * .6, sw: r() * 6 }); } }
+export function dust(G, x, y, n, o = {}) { const r = G.r, c = o.c || C.dust; for (let i = 0; i < n * G.pk(); i++) { const a = o.dir ? (o.dir > 0 ? 0 : Math.PI) + (r() - .5) * .9 : (r() < .5 ? 0 : Math.PI) + (r() - .5) * .7, s = (o.v || 50) * (.3 + r()); G.part({ k: 'dust', x: x + (r() - .5) * (o.w || 8), y: y - r() * 3, vx: Math.cos(a) * s, vy: -Math.abs(Math.sin(a) * s) - 6 - r() * (o.up || 10), g: -14, c: c[r() * c.length | 0], s: (o.s || 3) * (.7 + r() * .7), d: (o.d || .5) * (.7 + r() * .6), col: false }); } }
+export function leaves(G, x, y, n, c = C.leaf, o = {}) { const r = G.r; for (let i = 0; i < n * G.pk(); i++) G.part({ k: 'leaf', x: x + (r() - .5) * (o.w || 60), y: y + (r() - .5) * (o.h || 30), vx: (r() - .5) * (o.v || 50), vy: -r() * (o.up || 20), g: 60, dr: 1.1, c: c[r() * c.length | 0], s: 2 + (r() < .4 ? 1 : 0), d: 1.6 + r() * 2.2, sw: r() * 6, col: false }); }
+export function stepParts(G, dt) {
+  for (const q of G.parts) { q.t += dt; q.vy += (q.g || 0) * dt; if (q.dr) { q.vx += (G.wind * 26 - q.vx) * dt * q.dr; q.vy = Math.min(q.vy, 30); q.x += Math.sin(G.t * 2 + (q.sw || 0)) * 16 * dt; } if (q.k === 'dust') { q.vx *= Math.exp(-dt * 5); q.vy *= Math.exp(-dt * 3); } if (q.k === 'spark') { q.vx *= Math.exp(-dt * 5); q.vy *= Math.exp(-dt * 4); } if (q.k === 'fly') { q.vx += Math.sin(G.t * 1.3 + q.sw * 3) * 14 * dt; q.vy += Math.cos(G.t * 1.7 + q.sw * 5) * 12 * dt; } q.x += q.vx * dt; q.y += q.vy * dt; if (q.col !== false && q.g > 0 && !q.dr && G.solid(Math.floor(q.x / 16), Math.floor(q.y / 16))) { q.y = Math.floor(q.y / 16) * 16 - .1; q.vy *= -.35; q.vx *= .6; } }
+  G.parts = G.parts.filter((q) => q.t < q.d); for (const q of G.fxs) q.t += dt; G.fxs = G.fxs.filter((q) => q.t < q.d);
+}
+// ── 剑光：三种，各五帧，逐点算出来的像素画（1 像素 = 游戏里 1 像素）
+export const ARC = [{ a0: -2.75, a1: .75, R: 47, W: 15, sq: .60, dy: -30 }, { a0: 1.15, a1: -2.0, R: 48, W: 16, sq: .95, dy: -32 }, { a0: -2.5, a1: 1.15, R: 58, W: 24, sq: .98, dy: -30 }];
+const HEAD = [.42, .82, 1, 1, 1], TAIL = [0, .10, .34, .62, .84], NF = 5;
+export function slashImg(P, k, f, tint = 0) {
+  const key = 'sl' + k + f + tint; if (P.L[key]) return P.L[key]; const N = 136, H = N / 2, c = P.mk(N, N), g = c.getContext('2d'), a = ARC[k], s = Math.sign(a.a1 - a.a0), h = lerp(a.a0, a.a1, HEAD[f]), t = lerp(a.a0, a.a1, TAIL[f]), PAL = tint ? ['#ffffff', '#ffe9b0', '#ffc25a', '#e08a3a'] : ['#ffffff', '#f3e6ff', '#cdb0f4', '#8f7ad0'], full = a.a1 - a.a0;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = x - H + .5, dy = (y - H + .5) / a.sq, r = Math.hypot(dx, dy); if (r > a.R || r < a.R - a.W * 1.3) continue; let q = Math.atan2(dy, dx); for (const o of [0, -TAU, TAU]) { const v = q + o, u = (v - t) / (h - t); if (u < 0 || u > 1) continue; if ((v - a.a0) / full < -.01 || (v - a.a0) / full > 1.01) continue; const w = a.W * Math.pow(u, .75) * (f > 2 ? 1 - (f - 2) * .28 : 1) * (u > .94 ? (1 - u) / .06 : 1), inn = a.R - w; if (r < inn) continue; const m = (r - inn) / Math.max(1, w), st = vn(r * .9, v * 3 + k * 7); if (f > 1 && st < (f - 1) * .20 && m < .8) continue; g.fillStyle = m > .66 ? PAL[0] : m > .36 ? PAL[1] : m > .14 ? PAL[2] : PAL[3]; g.fillRect(x, y, 1, 1); break; } }
+  return (P.L[key] = c);
+}
+// 画这些一次性的特效：e = 会发光的层
+export function drawFx(em, f, P, G) {
+  let e = em; const px = (x, y, w, h, c) => { e.fillStyle = c; e.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  for (const q of G.fxs) { e = q.k === 'slash' || q.k === 'bang' ? f : em; const u = q.t / q.d, d = q.dir || 1, nm = q.k === 'hit' && q.big ? 'fx_hit_big' : 'fx_' + q.k + (q.n ?? ''), art = P.S[nm];
+    if (art && q.k !== 'ring') { const w = q.on || q; P.spr(e, nm, Math.min(art.n - 1, Math.floor(u * art.n)), w.x, w.y + (w.sy || 0), { flip: (q.on ? q.on.dir : d) < 0 }); continue; }
+    if (q.k === 'slash') { const f = Math.min(4, Math.floor(u * 5)), im = slashImg(P, q.n, f, q.tint || 0), X = Math.round(q.on ? q.on.x + q.on.dir * 2 : q.x), Y = Math.round((q.on ? q.on.y : q.y) + ARC[q.n].dy); e.save(); e.translate(X, Y); if (d < 0) e.scale(-1, 1); e.globalAlpha = f > 3 ? .7 : 1; e.drawImage(im, -68, -68); e.restore(); }
+    else if (q.k === 'hit') { const R = (q.big ? 26 : 17) * (u < .35 ? .6 + u * 1.2 : 1), w = Math.max(0, (q.big ? 7 : 5) * (1 - u)); for (const [a, l] of [[-.5, 1], [2.64, .7], [.9, .62], [-2.2, .62], [.2, .4]]) { const A = d > 0 ? a : Math.PI - a, r0 = u > .3 ? (u - .3) * R * 1.2 : 0; for (let r = r0; r < R * l; r++) { const t = w * (1 - r / (R * l)); px(q.x + Math.cos(A) * r - t / 2, q.y + Math.sin(A) * r - t / 2, Math.max(1, t), Math.max(1, t), r < R * l * .5 ? '#ffffff' : q.c[1] || '#fff'); } } if (u < .3) { const r = q.big ? 9 : 6; for (let j = -r; j <= r; j++) { const v = Math.sqrt(r * r - j * j); px(q.x - v, q.y + j, v * 2, 1, '#fff'); } } }
+    else if (q.k === 'ring') { const R = q.r * (1 - (1 - u) ** 3), n = Math.max(10, R * 2.2 | 0), w = u < .4 ? 3 : u < .7 ? 2 : 1; for (let i = 0; i < n; i++) { const a = i / n * TAU; if (u > .55 && (i * 7) % 5 < (u - .5) * 8) continue; px(q.x + Math.cos(a) * R, q.y + Math.sin(a) * R * (q.sq || 1), w, w, q.c); } }
+    else if (q.k === 'glint') { const R = (q.r || 9) * Math.sin(u * Math.PI); px(q.x - R, q.y, R * 2 + 1, 1, '#fff'); px(q.x, q.y - R, 1, R * 2 + 1, '#fff'); px(q.x - R * .4, q.y - 1, R * .8 + 1, 3, q.c || '#fff'); }
+    else if (q.k === 'clang') { for (let i = 0; i < 3; i++) { const a = -.9 + i * .9, R = 14 * u + 6; for (let r = 5 + u * 10; r < R + 6; r++) px(q.x + (d > 0 ? -1 : 1) * Math.cos(a) * r, q.y + Math.sin(a) * r, 2, 2, u < .5 ? '#fff' : '#ffd98a'); } }
+    else if (q.k === 'bang') { const h = Math.min(1, u * 6), Y = q.y - 6 * h; e.globalAlpha = clamp((1 - u) * 5); px(q.x - 3, Y - 15, 6, 11, '#3b2036'); px(q.x - 2, Y - 14, 4, 9, q.c || '#ffd36e'); px(q.x - 3, Y - 3, 6, 6, '#3b2036'); px(q.x - 2, Y - 2, 4, 4, q.c || '#ffd36e'); e.globalAlpha = 1; }
+  }
+}
+// 粒子：碎屑翻滚、灰尘是会散开的小团、火星是一条线
+export function drawParts(f, e, P, G, X0, Y0, vw, vh) {
+  for (const q of G.parts) { if (q.x < X0 - 20 || q.x > X0 + vw + 20 || q.y < Y0 - 20 || q.y > Y0 + vh + 20) continue; const u = q.t / q.d, a = clamp((1 - u) * 2.4), g = q.glow ? e : f, px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+    if (q.k === 'spark') { const L = Math.hypot(q.vx, q.vy) * .028 + 1, A = Math.atan2(q.vy, q.vx); for (let i = 0; i < L; i++) px(q.x - Math.cos(A) * i, q.y - Math.sin(A) * i, i < L * .5 ? q.s : 1, i < L * .5 ? q.s : 1, i < 2 ? '#fff' : q.c); }
+    else if (q.k === 'dust') { const r = q.s * (.6 + 1.1 * Math.sqrt(u)); g.globalAlpha = .62 * (1 - u); for (let j = -Math.floor(r); j <= r; j++) { const w = Math.sqrt(r * r - j * j); px(q.x - w, q.y + j, w * 2, 1, q.c); } g.globalAlpha = 1; }
+    else if (q.k === 'chip') { const n = Math.floor(q.t * 14 + q.sw) % 3; g.globalAlpha = a; px(q.x - q.s / 2, q.y - q.s / 2, n === 1 ? 1 : q.s, n === 2 ? 1 : Math.max(1, q.s - 1), q.c); g.globalAlpha = 1; }
+    else if (q.k === 'leaf' || q.k === 'petal') { const n = Math.floor(G.t * 6 + q.sw * 3) % 4; g.globalAlpha = Math.min(1, a, q.t * 4); px(q.x, q.y, n === 1 ? 1 : q.s, n === 3 ? 1 : 2, q.c); if (n === 0 && q.s > 2) px(q.x + 1, q.y - 1, 1, 1, q.c); g.globalAlpha = 1; }
+    else if (q.k === 'fly') { const k = Math.min(1, a, q.t) * (.25 + .75 * Math.max(0, Math.sin(G.t * 2.2 + q.sw * 5))); g.globalAlpha = k; px(q.x, q.y, 1, 1, '#fffbe0'); if (k > .6) { px(q.x - 1, q.y, 3, 1, q.c); px(q.x, q.y - 1, 1, 3, q.c); } g.globalAlpha = 1; }
+    else { g.globalAlpha = a; px(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s, q.c); g.globalAlpha = 1; } }
+}

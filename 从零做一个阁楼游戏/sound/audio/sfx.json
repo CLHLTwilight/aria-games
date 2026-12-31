@@ -1,0 +1,1264 @@
+{
+ "_说明": "files 相对 sfx/<游戏>/；vol 直接当增益用；order：one 一个，random 随机挑、别连着用同一个，climb 连着触发就往后走一个、走到头停在最后一个、隔一阵没有就从头来，step 按第几次；poly 最多同时响几个；gap 两次至少隔几秒；peak_at 最响的一下在第几秒",
+ "rooms": {
+  "throw": {
+   "files": [
+    "throw1.wav",
+    "throw2.wav",
+    "throw3.wav",
+    "throw4.wav"
+   ],
+   "vol": 0.46,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.013,
+    0.014,
+    0.016,
+    0.011
+   ],
+   "note": "丢出去（起手 0.05 秒后）。一次丢几个只放一次",
+   "how": "a flick of the wrist, a small round biscuit leaves"
+  },
+  "lie": {
+   "files": [
+    "lie1.wav",
+    "lie2.wav",
+    "lie3.wav"
+   ],
+   "vol": 0.36,
+   "order": "random",
+   "poly": 4,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.002,
+    0.002,
+    0.002
+   ],
+   "note": "落在地上（fx crumb）",
+   "how": "it drops on the boards: tick and crumbs"
+  },
+  "empty": {
+   "files": [
+    "empty.wav"
+   ],
+   "vol": 0.33,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.2,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "手里空了还按丢",
+   "how": "empty hand: a dry little nothing"
+  },
+  "call": {
+   "files": [
+    "call.wav"
+   ],
+   "vol": 0.49,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.072,
+   "note": "按下空格（0.07 秒后茶点动起来）",
+   "how": "she lifts her hand: all the air in the room turns towards her"
+  },
+  "flock": {
+   "files": [
+    "flock.wav"
+   ],
+   "vol": 0.18,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.673,
+   "note": "茶点在往回飞的时候循环放（有任何一块是 ret 状态）。音量 = min(1, 块数 ÷ 24) 的平方根，playbackRate = 0.9 + 块数 ÷ 80，最多 1.4；最后一块到手马上停",
+   "how": "dozens of small things in the air: soft fluttering on a circle"
+  },
+  "take": {
+   "files": [
+    "take1.wav",
+    "take2.wav",
+    "take3.wav",
+    "take4.wav",
+    "take5.wav",
+    "take6.wav",
+    "take7.wav",
+    "take8.wav",
+    "take9.wav",
+    "take10.wav",
+    "take11.wav",
+    "take12.wav",
+    "take13.wav",
+    "take14.wav",
+    "take15.wav",
+    "take16.wav",
+    "take17.wav",
+    "take18.wav",
+    "take19.wav",
+    "take20.wav",
+    "take21.wav",
+    "take22.wav",
+    "take23.wav",
+    "take24.wav"
+   ],
+   "vol": 0.34,
+   "order": "climb",
+   "poly": 9,
+   "gap": 0.008,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.003,
+    0.004,
+    0.003,
+    0.001,
+    0.003,
+    0.003,
+    0.002,
+    0.003,
+    0.001,
+    0.002,
+    0.001,
+    0.002,
+    0.001,
+    0.001,
+    0.002,
+    0.001,
+    0.001,
+    0.001,
+    0.001,
+    0.002,
+    0.001,
+    0.003,
+    0.002
+   ],
+   "note": "每一块到手放一个（fx take），一整句二十四个音：左右跳着爬上去，再走回来落在 C 上。连着来就往后走，停 1.2 秒从头，超过二十四块留在 C 上。块数多时不用压音量，越来越密是对的",
+   "how": "one biscuit in the hand: a toy-piano note, one step further along the tune each time"
+  },
+  "catch": {
+   "files": [
+    "catch1.wav",
+    "catch2.wav",
+    "catch3.wav",
+    "catch4.wav"
+   ],
+   "vol": 1,
+   "order": "step",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.002,
+    0.02,
+    0.032
+   ],
+   "note": "最后一块到手后 0.03 秒放（fx take 之后场上没有 ret 了）。n 用收回的块数选：1 到 3 块 = 0，4 到 9 = 1，10 到 24 = 2，25 以上 = 3；音量依次乘 0.5、0.7、0.88、1",
+   "how": "and closed: the palm shuts round them, plate and cup answer, everything comes home to C. Four sizes: a pair of notes, a chord, a chord with bells, the whole tea table"
+  },
+  "hit_plain": {
+   "files": [
+    "hit_plain1.wav",
+    "hit_plain2.wav",
+    "hit_plain3.wav"
+   ],
+   "vol": 0.96,
+   "order": "random",
+   "poly": 4,
+   "gap": 0.025,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.011,
+    0.008
+   ],
+   "note": "丢出去打中（没有特别道具；三层盘、四面托盘、快手茶也用它，快手茶 rate 1.15）",
+   "how": "a biscuit breaks on something soft"
+  },
+  "hit_ret": {
+   "files": [
+    "hit_ret1.wav",
+    "hit_ret2.wav",
+    "hit_ret3.wav",
+    "hit_ret4.wav",
+    "hit_ret5.wav",
+    "hit_ret6.wav"
+   ],
+   "vol": 1,
+   "order": "climb",
+   "poly": 5,
+   "gap": 0.025,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.004,
+    0.006,
+    0.003,
+    0.006,
+    0.004
+   ],
+   "note": "收回来打中，任何道具都叠它",
+   "how": "on the way back it bites harder: crisp, and a note that climbs C D E G A C"
+  },
+  "hit_big": {
+   "files": [
+    "hit_big.wav"
+   ],
+   "vol": 0.85,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "大圆饼",
+   "how": "a biscuit as big as a plate: thud and a broad crack"
+  },
+  "hit_long": {
+   "files": [
+    "hit_long.wav"
+   ],
+   "vol": 0.78,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "长面包",
+   "how": "a long crust knocks along a row"
+  },
+  "hit_split": {
+   "files": [
+    "hit_split.wav"
+   ],
+   "vol": 0.58,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.014,
+   "note": "千层酥，裂开的那一下",
+   "how": "layers of pastry come apart in four"
+  },
+  "hit_thread": {
+   "files": [
+    "hit_thread.wav"
+   ],
+   "vol": 0.35,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.015,
+   "note": "拔丝，丝勒到",
+   "how": "a sugar thread plucked tight"
+  },
+  "hit_back": {
+   "files": [
+    "hit_back.wav"
+   ],
+   "vol": 0.48,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.004,
+   "note": "来回碟，折返时",
+   "how": "a small plate rings and turns round"
+  },
+  "hit_bounce": {
+   "files": [
+    "hit_bounce1.wav",
+    "hit_bounce2.wav"
+   ],
+   "vol": 0.59,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.003
+   ],
+   "note": "软糖，每弹一下",
+   "how": "a rubbery hop"
+  },
+  "hit_home": {
+   "files": [
+    "hit_home.wav"
+   ],
+   "vol": 0.39,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "闻香，拐弯打中",
+   "how": "a warm smell turns the corner"
+  },
+  "hit_orbit": {
+   "files": [
+    "hit_orbit.wav"
+   ],
+   "vol": 0.43,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.004,
+   "note": "转圈糖，绕圈打中",
+   "how": "a sugar spiral hums round once"
+  },
+  "hit_wave": {
+   "files": [
+    "hit_wave.wav"
+   ],
+   "vol": 0.78,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.006,
+   "note": "蛇形糖，咬第二口",
+   "how": "two quick bites"
+  },
+  "hit_pierce": {
+   "files": [
+    "hit_pierce.wav"
+   ],
+   "vol": 0.92,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.001,
+   "note": "竹签",
+   "how": "a bamboo skewer goes straight through"
+  },
+  "hit_boom": {
+   "files": [
+    "hit_boom1.wav",
+    "hit_boom2.wav"
+   ],
+   "vol": 0.92,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.007,
+    0.004
+   ],
+   "note": "爆米花，每炸一下（fx boom）。同一刻炸好几个只放三个",
+   "how": "popcorn: one big pop, three small"
+  },
+  "hit_ice": {
+   "files": [
+    "hit_ice.wav"
+   ],
+   "vol": 0.95,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "冰糕打中",
+   "how": "a cold little chip"
+  },
+  "freeze": {
+   "files": [
+    "freeze.wav"
+   ],
+   "vol": 0.45,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.052,
+   "note": "冻住（fx ice）",
+   "how": "frozen: ice grows with a crackle and stands still"
+  },
+  "hit_hot": {
+   "files": [
+    "hit_hot.wav"
+   ],
+   "vol": 0.59,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.014,
+   "note": "辣酱打中；烧着每跳一下放 v 0.4",
+   "how": "chilli: a quick hot lick of flame"
+  },
+  "hit_whirl": {
+   "files": [
+    "hit_whirl.wav"
+   ],
+   "vol": 0.51,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.212,
+   "note": "奶油漩涡",
+   "how": "whipped cream turns into a small whirlpool"
+  },
+  "hit_syrup": {
+   "files": [
+    "hit_syrup1.wav",
+    "hit_syrup2.wav"
+   ],
+   "vol": 0.73,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": [
+    0.004,
+    0.003
+   ],
+   "note": "糖浆打中、落地留一摊",
+   "how": "syrup: a wet slow smack"
+  },
+  "shell": {
+   "files": [
+    "shell.wav"
+   ],
+   "vol": 0.69,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "热茶壳碎（fx shell）",
+   "how": "the glass cup over her breaks and sprays outwards"
+  },
+  "sugar": {
+   "files": [
+    "sugar.wav"
+   ],
+   "vol": 0.19,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.1,
+   "loop": false,
+   "peak_at": 0.007,
+   "note": "糖粉鞋，留下一摊时",
+   "how": "powdered sugar underfoot"
+  },
+  "pet": {
+   "files": [
+    "pet.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "小茶宠丢；收到时 rate 1.3",
+   "how": "the little teapot spits one too"
+  },
+  "plate": {
+   "files": [
+    "plate.wav"
+   ],
+   "vol": 0.54,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.001,
+   "note": "护身碟打中、挡下子弹",
+   "how": "two saucers touch"
+  },
+  "watch": {
+   "files": [
+    "watch.m4a"
+   ],
+   "vol": 0.58,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "旧怀表（怪变慢 3.5 秒）",
+   "how": "an old pocket watch opened: everything slows down, ticks grow far apart"
+  },
+  "splash": {
+   "files": [
+    "splash.wav"
+   ],
+   "vol": 0.9,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.01,
+   "note": "泼茶（fx splash）",
+   "how": "the whole pot at once, in a ring"
+  },
+  "charged": {
+   "files": [
+    "charged.wav"
+   ],
+   "vol": 0.27,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.062,
+   "note": "主动道具充满（打中 26 下）",
+   "how": "ready: C and G on glass"
+  },
+  "step": {
+   "files": [
+    "step1.wav",
+    "step2.wav",
+    "step3.wav"
+   ],
+   "vol": 0.36,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0,
+    0,
+    0
+   ],
+   "note": "脚步",
+   "how": "shoes on old boards"
+  },
+  "hurt": {
+   "files": [
+    "hurt1.wav",
+    "hurt2.wav"
+   ],
+   "vol": 0.96,
+   "order": "random",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.009,
+    0.003
+   ],
+   "note": "自己挨打（fx hurt）",
+   "how": "hit: short, dull, the tea set shakes"
+  },
+  "push": {
+   "files": [
+    "push1.wav",
+    "push2.wav"
+   ],
+   "vol": 0.41,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.201,
+    0.201
+   ],
+   "note": "推箱子滑一格（0.2 秒）",
+   "how": "an old crate slides one step"
+  },
+  "crate_hit": {
+   "files": [
+    "crate_hit1.wav",
+    "crate_hit2.wav"
+   ],
+   "vol": 0.65,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.04,
+   "loop": false,
+   "peak_at": [
+    0.007,
+    0.007
+   ],
+   "note": "木箱挨一下",
+   "how": "a knock on a crate"
+  },
+  "crate_break": {
+   "files": [
+    "crate_break.wav"
+   ],
+   "vol": 0.71,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.038,
+   "note": "木箱碎（fx crate）",
+   "how": "the crate falls to boards"
+  },
+  "car_go": {
+   "files": [
+    "car_go.wav"
+   ],
+   "vol": 0.46,
+   "order": "one",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.025,
+   "note": "发条车被打动（fx 之外，a.run 开始）",
+   "how": "a wind-up car shoots off, wheels chatter"
+  },
+  "car_hit": {
+   "files": [
+    "car_hit.wav"
+   ],
+   "vol": 0.94,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "发条车撞到怪、撞停",
+   "how": "the tin car runs into something"
+  },
+  "train": {
+   "files": [
+    "train.wav"
+   ],
+   "vol": 0.35,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.602,
+   "note": "小火车跑着时循环放，声像跟着车头",
+   "how": "a small train on small rails, on a circle"
+  },
+  "mirror": {
+   "files": [
+    "mirror1.wav",
+    "mirror2.wav"
+   ],
+   "vol": 0.35,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.04,
+   "loop": false,
+   "peak_at": [
+    0.002,
+    0.002
+   ],
+   "note": "茶点照到斜镜子（fx glint）",
+   "how": "a biscuit steps through the mirror and comes out as two"
+  },
+  "pop_out": {
+   "files": [
+    "pop_out1.wav",
+    "pop_out2.wav"
+   ],
+   "vol": 0.3,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.12,
+   "loop": false,
+   "peak_at": [
+    0.035,
+    0.098
+   ],
+   "note": "怪冒出来（fx puff，破洞、下一批）",
+   "how": "something climbs out: dust, a loose board"
+  },
+  "door_open": {
+   "files": [
+    "door_open.m4a"
+   ],
+   "vol": 0.37,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.203,
+   "note": "房间清完，门开（fx clear）",
+   "how": "the four doors unbolt"
+  },
+  "door_shut": {
+   "files": [
+    "door_shut.wav"
+   ],
+   "vol": 1,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "进房间，门关上",
+   "how": "the doors fall shut behind her"
+  },
+  "coin": {
+   "files": [
+    "coin1.wav",
+    "coin2.wav",
+    "coin3.wav"
+   ],
+   "vol": 0.38,
+   "order": "climb",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.001,
+    0.001
+   ],
+   "note": "捡硬币",
+   "how": "a silver coin"
+  },
+  "heart": {
+   "files": [
+    "heart.wav"
+   ],
+   "vol": 0.26,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.152,
+   "note": "捡到血",
+   "how": "warm: E G C"
+  },
+  "item": {
+   "files": [
+    "item.m4a"
+   ],
+   "vol": 0.39,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.622,
+   "note": "举起道具",
+   "how": "something new to put on a biscuit: the first hop of the tune, then a bright C"
+  },
+  "pay": {
+   "files": [
+    "pay.wav"
+   ],
+   "vol": 0.3,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.302,
+   "note": "商店投币（fx pay）",
+   "how": "coins go into the slot"
+  },
+  "next_floor": {
+   "files": [
+    "next_floor.m4a"
+   ],
+   "vol": 0.49,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0,
+   "note": "去下一层",
+   "how": "down the ladder to the next floor"
+  },
+  "tell_45": {
+   "files": [
+    "tell_45.wav"
+   ],
+   "vol": 0.3,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.323,
+   "note": "「要打你了」：f.st 变成 tell 的那一刻放。发条兔、小套娃 0.45 秒；同一刻好几只只放一两个",
+   "how": "DANGER: breath and trembling reed, G tightening to A flat, cut off just before the blow"
+  },
+  "tell_50": {
+   "files": [
+    "tell_50.wav"
+   ],
+   "vol": 0.31,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.446,
+   "note": "「要打你了」：f.st 变成 tell 的那一刻放。毛团、纸飞机 0.50 秒；同一刻好几只只放一两个",
+   "how": "DANGER: breath and trembling reed, G tightening to A flat, cut off just before the blow"
+  },
+  "tell_55": {
+   "files": [
+    "tell_55.wav"
+   ],
+   "vol": 0.3,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.462,
+   "note": "「要打你了」：f.st 变成 tell 的那一刻放。墨水瓶、铁皮兵、套娃 0.55 秒；同一刻好几只只放一两个",
+   "how": "DANGER: breath and trembling reed, G tightening to A flat, cut off just before the blow"
+  },
+  "tell_60": {
+   "files": [
+    "tell_60.wav"
+   ],
+   "vol": 0.29,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.55,
+   "note": "「要打你了」：f.st 变成 tell 的那一刻放。镜影、毛球王 0.60 秒；同一刻好几只只放一两个",
+   "how": "DANGER: breath and trembling reed, G tightening to A flat, cut off just before the blow"
+  },
+  "tell_70": {
+   "files": [
+    "tell_70.wav"
+   ],
+   "vol": 0.28,
+   "order": "one",
+   "poly": 2,
+   "gap": 0.06,
+   "loop": false,
+   "peak_at": 0.626,
+   "note": "「要打你了」：f.st 变成 tell 的那一刻放。灯笼、旧衣柜 0.70；玩具箱 0.65 用它，rate 1.08 秒；同一刻好几只只放一两个",
+   "how": "DANGER: breath and trembling reed, G tightening to A flat, cut off just before the blow"
+  },
+  "star": {
+   "files": [
+    "star.wav"
+   ],
+   "vol": 0.15,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": true,
+   "peak_at": 0.605,
+   "note": "「破绽」：有怪在 open 时循环放，全场只放一条",
+   "how": "OPEN: glass notes G C D C going round"
+  },
+  "act_dust": {
+   "files": [
+    "act_dust1.wav",
+    "act_dust2.wav"
+   ],
+   "vol": 0.5,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.013,
+    0.027
+   ],
+   "note": "毛团 扑",
+   "how": "a ball of dust jumps"
+  },
+  "act_plane": {
+   "files": [
+    "act_plane.wav"
+   ],
+   "vol": 0.32,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.055,
+   "note": "纸飞机 俯冲",
+   "how": "folded paper dives"
+  },
+  "act_ink": {
+   "files": [
+    "act_ink.wav"
+   ],
+   "vol": 0.47,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "墨水瓶 喷",
+   "how": "three drops of ink"
+  },
+  "act_bunny": {
+   "files": [
+    "act_bunny.wav"
+   ],
+   "vol": 0.49,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "发条兔 跳起来（落地再放一次 act_land）",
+   "how": "the tin rabbit hops and lands"
+  },
+  "act_land": {
+   "files": [
+    "act_land.wav"
+   ],
+   "vol": 0.83,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "发条兔落地、溅出四颗",
+   "how": "small tin feet"
+  },
+  "act_tin": {
+   "files": [
+    "act_tin.wav"
+   ],
+   "vol": 0.42,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.114,
+   "note": "铁皮兵 冲",
+   "how": "the tin soldier charges behind his lid"
+  },
+  "act_doll": {
+   "files": [
+    "act_doll.wav"
+   ],
+   "vol": 0.98,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.006,
+   "note": "套娃 砸（小套娃 rate 1.4）",
+   "how": "the wooden doll bangs the floor: a ring of dust"
+  },
+  "act_ghost": {
+   "files": [
+    "act_ghost.wav"
+   ],
+   "vol": 0.46,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.021,
+   "note": "镜影 放一圈；钻进镜子 rate 1.3，出来 rate 0.8",
+   "how": "the figure from the mirror lets go a ring of cold light"
+  },
+  "act_lamp": {
+   "files": [
+    "act_lamp.wav"
+   ],
+   "vol": 0.19,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.397,
+   "note": "灯笼 照（光束亮着的时候）",
+   "how": "the old lantern opens its shutter: a beam hums"
+  },
+  "crash": {
+   "files": [
+    "crash.wav"
+   ],
+   "vol": 0.94,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.003,
+   "note": "怪撞上箱子或墙，晕了",
+   "how": "it ran into the crate and sees stars"
+  },
+  "block": {
+   "files": [
+    "block1.wav",
+    "block2.wav"
+   ],
+   "vol": 0.68,
+   "order": "random",
+   "poly": 3,
+   "gap": 0.05,
+   "loop": false,
+   "peak_at": [
+    0.003,
+    0.002
+   ],
+   "note": "铁皮兵正面挡下（fx block）",
+   "how": "off the lid of a tin"
+  },
+  "kill_dust": {
+   "files": [
+    "kill_dust.wav"
+   ],
+   "vol": 0.87,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.013,
+   "note": "毛团散掉",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_plane": {
+   "files": [
+    "kill_plane.wav"
+   ],
+   "vol": 0.65,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.028,
+   "note": "纸飞机揉成一团",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_ink": {
+   "files": [
+    "kill_ink.wav"
+   ],
+   "vol": 0.59,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.046,
+   "note": "墨水瓶碎",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_bunny": {
+   "files": [
+    "kill_bunny.m4a"
+   ],
+   "vol": 0.51,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.023,
+   "note": "发条兔散架，弹簧蹦出来",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_tin": {
+   "files": [
+    "kill_tin.m4a"
+   ],
+   "vol": 0.85,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.002,
+   "note": "铁皮兵翻倒，盖子转着停下",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_doll": {
+   "files": [
+    "kill_doll.wav"
+   ],
+   "vol": 0.83,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0,
+   "note": "套娃裂成两半；小套娃 rate 1.4",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_ghost": {
+   "files": [
+    "kill_ghost.wav"
+   ],
+   "vol": 0.39,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.057,
+   "note": "镜影碎成玻璃",
+   "how": "it comes apart the way it was made"
+  },
+  "kill_lamp": {
+   "files": [
+    "kill_lamp.wav"
+   ],
+   "vol": 0.39,
+   "order": "one",
+   "poly": 3,
+   "gap": 0.03,
+   "loop": false,
+   "peak_at": 0.189,
+   "note": "灯笼熄掉",
+   "how": "it comes apart the way it was made"
+  },
+  "boss_in": {
+   "files": [
+    "boss_in.m4a"
+   ],
+   "vol": 0.46,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.004,
+   "note": "首领出场",
+   "how": "something large wakes up: floorboards, dust, a low C and G"
+  },
+  "king_slam": {
+   "files": [
+    "king_slam1.wav",
+    "king_slam2.wav"
+   ],
+   "vol": 0.96,
+   "order": "random",
+   "poly": 2,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.006,
+    0.001
+   ],
+   "note": "毛球王 扑、滚、落地；玩具箱砸盖子 rate 1.2",
+   "how": "the king of dust throws his whole weight"
+  },
+  "box_spit": {
+   "files": [
+    "box_spit.wav"
+   ],
+   "vol": 0.49,
+   "order": "one",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.005,
+   "note": "玩具箱 吐发条车、弹东西",
+   "how": "the toy box throws something out"
+  },
+  "robe_sweep": {
+   "files": [
+    "robe_sweep1.wav",
+    "robe_sweep2.wav"
+   ],
+   "vol": 0.83,
+   "order": "random",
+   "poly": 3,
+   "gap": 0,
+   "loop": false,
+   "peak_at": [
+    0.011,
+    0.013
+   ],
+   "note": "旧衣柜 甩袖子、冲",
+   "how": "long sleeves of old coats sweep the room"
+  },
+  "king_end": {
+   "files": [
+    "king_end.m4a"
+   ],
+   "vol": 0.56,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.019,
+   "note": "毛球王散成一地灰，里面是一颗旧纽扣",
+   "how": "the big one gives in, without any harm"
+  },
+  "box_end": {
+   "files": [
+    "box_end.m4a"
+   ],
+   "vol": 0.85,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.053,
+   "note": "玩具箱合上盖子，里面的玩具叮叮当当",
+   "how": "the big one gives in, without any harm"
+  },
+  "robe_end": {
+   "files": [
+    "robe_end.m4a"
+   ],
+   "vol": 0.97,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 1.083,
+   "note": "旧衣柜的门慢慢关上，衣架轻轻碰着",
+   "how": "the big one gives in, without any harm"
+  },
+  "tea_tin": {
+   "files": [
+    "tea_tin.m4a"
+   ],
+   "vol": 0.6,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.603,
+   "note": "找到茶叶罐",
+   "how": "the tea tin at last: the lid turns, comes off with a soft pop, dry leaves"
+  },
+  "lose": {
+   "files": [
+    "lose.m4a"
+   ],
+   "vol": 0.27,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.203,
+   "note": "倒下。音乐先淡出 0.4 秒",
+   "how": "she sits down on the floor; the toy piano forgets the end of the tune"
+  },
+  "win": {
+   "files": [
+    "win.m4a"
+   ],
+   "vol": 0.56,
+   "order": "one",
+   "poly": 1,
+   "gap": 0,
+   "loop": false,
+   "peak_at": 0.935,
+   "note": "通关。音乐先淡出 0.4 秒",
+   "how": "the hop of the tune once through, and everybody lands on C"
+  },
+  "thunder": {
+   "files": [
+    "thunder1.m4a",
+    "thunder2.m4a",
+    "thunder3.m4a"
+   ],
+   "vol": 0.33,
+   "order": "random",
+   "poly": 1,
+   "gap": 2.5,
+   "loop": false,
+   "peak_at": [
+    0.247,
+    0.781,
+    0.219
+   ],
+   "note": "第三层的闪电。窗子发白以后隔 0.9 到 1.6 秒再放，才像在远处；别每道闪电都响，两三道响一次就够",
+   "how": "thunder far off, heard through a roof: a slow uneven rumble without any crack, wood of the beams, two cups trembling a little"
+  }
+ }
+}
